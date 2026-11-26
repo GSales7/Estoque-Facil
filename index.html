@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estoque Fácil - Login</title>
+
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link
+      rel="shortcut icon"
+      href="./assets/imgs/icon_estoque.png"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <div class="login-container">
+      <!-- Painel lateral -->
+      <aside class="side-panel">
+        <div class="side-content">
+          <div class="inventory-icon">📦</div>
+
+          <h2>Gerencie seu estoque de forma prática, rápida e segura.</h2>
+
+          <div class="decorative-line"></div>
+        </div>
+      </aside>
+
+      <!-- Área principal -->
+      <main class="main-content">
+        <div class="login-card">
+          <!-- Cabeçalho -->
+          <header class="login-header">
+            <div class="logo">📦</div>
+
+            <h1>Estoque Fácil</h1>
+
+            <p>Controle de estoque simples e eficiente</p>
+          </header>
+
+          <!-- Login -->
+          <section class="login-section">
+            <h2>Acesse sua conta</h2>
+
+            <form id="loginForm">
+              <!-- Usuário -->
+              <div class="form-group">
+                <label for="usuario">
+                  <span class="label-icon">👤</span>
+                  Usuário ou e-mail
+                </label>
+
+                <input
+                  type="text"
+                  id="usuario"
+                  name="usuario"
+                  placeholder="Digite seu usuário ou e-mail"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+
+              <!-- Senha -->
+              <div class="form-group">
+                <label for="senha">
+                  <span class="label-icon">🔒</span>
+                  Senha
+                </label>
+
+                <div class="password-container">
+                  <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    id="togglePassword"
+                    class="password-toggle"
+                    aria-label="Mostrar senha"
+                  >
+                    👁
+                  </button>
+                </div>
+              </div>
+
+              <!-- Botão entrar -->
+              <button type="submit" class="login-button">
+                <span>↪</span>
+                Entrar
+              </button>
+            </form>
+
+            <!-- Divisor -->
+            <div class="divider">
+              <span></span>
+              <p>Ou</p>
+              <span></span>
+            </div>
+
+            <!-- Cadastro -->
+            <button type="button" id="registerButton" class="register-button">
+              <span>👤+</span>
+              Cadastrar-se
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/assets/js/login.js"></script>
+  </body>
+</html>

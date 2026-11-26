@@ -1,0 +1,645 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+
+  background-image:
+    linear-gradient(rgba(10, 30, 65, 0.35), rgba(10, 30, 65, 0.35)),
+    url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Evita rolagem no desktop */
+  overflow: hidden;
+}
+
+/* =========================
+   CONTAINER PRINCIPAL
+========================= */
+
+.cadastro-container {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+}
+
+/* =========================
+   PAINEL LATERAL
+========================= */
+
+.side-panel {
+  width: 30%;
+  height: 100%;
+
+  background: linear-gradient(145deg, #16447e, #0b2d5c, #09244c);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.side-panel::after {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border-radius: 50%;
+
+  right: -280px;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+.side-content {
+  max-width: 350px;
+
+  position: relative;
+  z-index: 1;
+}
+
+.inventory-icon {
+  font-size: clamp(45px, 6vh, 75px);
+
+  margin-bottom: clamp(15px, 3vh, 25px);
+
+  text-align: center;
+}
+
+.side-content h2 {
+  color: #ffffff;
+
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+.decorative-line {
+  width: 100px;
+  height: 7px;
+
+  background-color: #168bff;
+
+  border-radius: 20px;
+
+  margin-top: clamp(15px, 3vh, 25px);
+}
+
+/* =========================
+   ÁREA PRINCIPAL
+========================= */
+
+.main-content {
+  flex: 1;
+
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px;
+}
+
+/* =========================
+   CARD DE CADASTRO
+========================= */
+
+.cadastro-card {
+  width: 100%;
+  max-width: 850px;
+
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+
+  background-color: rgba(255, 255, 255, 0.97);
+
+  padding: clamp(15px, 2.5vh, 25px) clamp(25px, 3vw, 40px);
+
+  border-radius: 25px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cadastro-header {
+  text-align: center;
+
+  margin-bottom: clamp(10px, 2vh, 18px);
+}
+
+.logo {
+  font-size: clamp(35px, 5vh, 50px);
+
+  margin-bottom: 3px;
+}
+
+.cadastro-header h1 {
+  color: #142b50;
+
+  font-size: clamp(26px, 4vh, 35px);
+
+  margin-bottom: 5px;
+}
+
+.cadastro-header p {
+  color: #606b7c;
+
+  font-size: clamp(14px, 2vh, 17px);
+}
+
+/* =========================
+   SEÇÃO DE CADASTRO
+========================= */
+
+.cadastro-section h2 {
+  text-align: center;
+
+  color: #142b50;
+
+  font-size: clamp(22px, 3.5vh, 28px);
+
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+
+  color: #606b7c;
+
+  font-size: clamp(13px, 1.8vh, 15px);
+
+  margin-bottom: clamp(10px, 2vh, 18px);
+}
+
+/* =========================
+   GRID DO FORMULÁRIO
+========================= */
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: clamp(8px, 1.5vh, 12px) clamp(12px, 1.5vw, 20px);
+}
+
+/* =========================
+   CAMPOS
+========================= */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  color: #142b50;
+
+  font-size: clamp(13px, 1.8vh, 15px);
+  font-weight: bold;
+
+  margin-bottom: 5px;
+}
+
+.form-group input {
+  width: 100%;
+
+  padding: clamp(9px, 1.5vh, 12px);
+
+  border: 2px solid #bdc9d8;
+  border-radius: 12px;
+
+  font-size: clamp(13px, 1.8vh, 15px);
+
+  color: #26364d;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+.form-group input::placeholder {
+  color: #727d8d;
+}
+
+.form-group input:focus {
+  border-color: #0865df;
+
+  box-shadow: 0 0 0 4px rgba(8, 101, 223, 0.1);
+}
+
+/* =========================
+   CAMPO DE SENHA
+========================= */
+
+.password-container {
+  position: relative;
+}
+
+.password-container input {
+  padding-right: 45px;
+}
+
+.password-toggle {
+  position: absolute;
+
+  right: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  background: none;
+  border: none;
+
+  cursor: pointer;
+
+  font-size: 18px;
+
+  color: #606b7c;
+}
+
+/* =========================
+   BOTÃO CADASTRAR
+========================= */
+
+.cadastro-button {
+  width: 100%;
+
+  padding: clamp(10px, 1.8vh, 14px);
+
+  margin-top: clamp(12px, 2vh, 20px);
+
+  background: linear-gradient(90deg, #075bd1, #0865df);
+
+  color: #ffffff;
+
+  border: none;
+  border-radius: 14px;
+
+  font-size: clamp(16px, 2.2vh, 19px);
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.cadastro-button:hover {
+  background: linear-gradient(90deg, #064bb0, #075bd1);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(8, 101, 223, 0.25);
+}
+
+.cadastro-button:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   LINK PARA LOGIN
+========================= */
+
+.login-link {
+  display: block;
+
+  text-align: center;
+
+  margin-top: clamp(10px, 1.8vh, 15px);
+
+  color: #075bd1;
+
+  font-size: clamp(13px, 1.8vh, 15px);
+  font-weight: bold;
+
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.login-link:hover {
+  color: #064bb0;
+  text-decoration: underline;
+}
+
+/* =========================
+   NOTEBOOKS COM ALTURA MENOR
+========================= */
+
+@media (max-height: 800px) and (min-width: 769px) {
+  .main-content {
+    padding: 8px;
+  }
+
+  .cadastro-card {
+    padding: 12px 30px;
+
+    max-height: calc(100dvh - 16px);
+  }
+
+  .cadastro-header {
+    margin-bottom: 10px;
+  }
+
+  .logo {
+    font-size: 35px;
+    margin-bottom: 0;
+  }
+
+  .cadastro-header h1 {
+    font-size: 28px;
+    margin-bottom: 3px;
+  }
+
+  .cadastro-header p {
+    font-size: 14px;
+  }
+
+  .cadastro-section h2 {
+    font-size: 23px;
+    margin-bottom: 3px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .form-grid {
+    gap: 7px 14px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .form-group input {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .cadastro-button {
+    padding: 10px;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .login-link {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   TELAS MUITO BAIXAS
+========================= */
+
+@media (max-height: 650px) and (min-width: 769px) {
+  .cadastro-card {
+    padding: 8px 25px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .cadastro-header h1 {
+    font-size: 24px;
+  }
+
+  .cadastro-header p {
+    font-size: 12px;
+  }
+
+  .cadastro-section h2 {
+    font-size: 20px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    margin-bottom: 7px;
+  }
+
+  .form-grid {
+    gap: 5px 12px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+
+  .form-group input {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .cadastro-button {
+    padding: 8px;
+    margin-top: 8px;
+  }
+
+  .login-link {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1000px) and (min-width: 769px) {
+  .side-panel {
+    width: 35%;
+    padding: 20px;
+  }
+
+  .side-content h2 {
+    font-size: 22px;
+  }
+
+  .cadastro-card {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 768px) {
+  body {
+    overflow: auto;
+  }
+
+  .cadastro-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    height: auto;
+
+    flex-direction: column;
+  }
+
+  .side-panel {
+    width: 100%;
+    height: auto;
+    min-height: 160px;
+
+    padding: 20px;
+  }
+
+  .side-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .inventory-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+  }
+
+  .side-content h2 {
+    font-size: 20px;
+  }
+
+  .decorative-line {
+    margin: 15px auto 0;
+  }
+
+  .main-content {
+    height: auto;
+    min-height: auto;
+
+    padding: 20px 15px;
+  }
+
+  .cadastro-card {
+    max-width: 600px;
+    max-height: none;
+
+    padding: 25px 20px;
+
+    border-radius: 20px;
+  }
+
+  .cadastro-header {
+    margin-bottom: 20px;
+  }
+
+  .logo {
+    font-size: 45px;
+  }
+
+  .cadastro-header h1 {
+    font-size: 28px;
+  }
+
+  .cadastro-header p {
+    font-size: 15px;
+  }
+
+  .cadastro-section h2 {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .form-group label {
+    font-size: 15px;
+  }
+
+  .form-group input {
+    padding: 13px;
+    font-size: 16px;
+  }
+
+  .cadastro-button {
+    font-size: 17px;
+    padding: 14px;
+    margin-top: 20px;
+  }
+
+  .login-link {
+    font-size: 14px;
+    margin-top: 15px;
+  }
+}
+
+/* =========================
+   CELULARES PEQUENOS
+========================= */
+
+@media (max-width: 480px) {
+  .side-panel {
+    padding: 15px;
+  }
+
+  .side-content h2 {
+    font-size: 18px;
+  }
+
+  .cadastro-card {
+    padding: 20px 15px;
+  }
+
+  .cadastro-header h1 {
+    font-size: 25px;
+  }
+
+  .cadastro-section h2 {
+    font-size: 22px;
+  }
+}
