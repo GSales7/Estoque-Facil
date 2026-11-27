@@ -11,6 +11,14 @@ const telefoneInput = document.getElementById("telefone");
 const cpfInput = document.getElementById("cpf");
 const cepInput = document.getElementById("cep");
 
+const nomeInput = document.getElementById("nome");
+const loginInput = document.getElementById("login");
+const emailInput = document.getElementById("email");
+
+const enderecoInput = document.getElementById("endereco");
+const bairroInput = document.getElementById("bairro");
+const numeroInput = document.getElementById("numero");
+
 /* =========================
    MOSTRAR / OCULTAR SENHA
 ========================= */
@@ -113,9 +121,9 @@ cepInput.addEventListener("blur", async function () {
       return;
     }
 
-    document.getElementById("endereco").value = dados.logradouro || "";
+    enderecoInput.value = dados.logradouro || "";
 
-    document.getElementById("bairro").value = dados.bairro || "";
+    bairroInput.value = dados.bairro || "";
   } catch (erro) {
     console.error("Erro ao consultar CEP:", erro);
 
@@ -127,70 +135,74 @@ cepInput.addEventListener("blur", async function () {
    VALIDAÇÃO DE CPF
 ========================= */
 
-function validarCPF(cpf) {
-  cpf = cpf.replace(/\D/g, "");
+// function validarCPF(cpf) {
+//   cpf = cpf.replace(/\D/g, "");
 
-  if (cpf.length !== 11) {
-    return false;
-  }
+//   if (cpf.length !== 11) {
+//     return false;
+//   }
 
-  // Rejeita CPFs com todos os números iguais
-  if (/^(\d)\1{10}$/.test(cpf)) {
-    return false;
-  }
+//   // Rejeita CPFs com todos os números iguais
+//   if (/^(\d)\1{10}$/.test(cpf)) {
+//     return false;
+//   }
 
-  // Primeiro dígito verificador
-  let soma = 0;
+//   // Primeiro dígito verificador
+//   let soma = 0;
 
-  for (let i = 0; i < 9; i++) {
-    soma += Number(cpf[i]) * (10 - i);
-  }
+//   for (let i = 0; i < 9; i++) {
+//     soma += Number(cpf[i]) * (10 - i);
+//   }
 
-  let primeiroDigito = (soma * 10) % 11;
+//   let primeiroDigito = (soma * 10) % 11;
 
-  if (primeiroDigito === 10) {
-    primeiroDigito = 0;
-  }
+//   if (primeiroDigito === 10) {
+//     primeiroDigito = 0;
+//   }
 
-  if (primeiroDigito !== Number(cpf[9])) {
-    return false;
-  }
+//   if (primeiroDigito !== Number(cpf[9])) {
+//     return false;
+//   }
 
-  // Segundo dígito verificador
-  soma = 0;
+//   // Segundo dígito verificador
+//   soma = 0;
 
-  for (let i = 0; i < 10; i++) {
-    soma += Number(cpf[i]) * (11 - i);
-  }
+//   for (let i = 0; i < 10; i++) {
+//     soma += Number(cpf[i]) * (11 - i);
+//   }
 
-  let segundoDigito = (soma * 10) % 11;
+//   let segundoDigito = (soma * 10) % 11;
 
-  if (segundoDigito === 10) {
-    segundoDigito = 0;
-  }
+//   if (segundoDigito === 10) {
+//     segundoDigito = 0;
+//   }
 
-  if (segundoDigito !== Number(cpf[10])) {
-    return false;
-  }
+//   if (segundoDigito !== Number(cpf[10])) {
+//     return false;
+//   }
 
-  return true;
-}
+//   return true;
+// }
 
 /* =========================
    SUBMIT DO CADASTRO
 ========================= */
 
-cadastroForm.addEventListener("submit", function (event) {
+cadastroForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
+  /* =========================
+     VALIDAÇÕES
+  ========================= */
+
   // Validação do CPF
-  if (!validarCPF(cpfInput.value)) {
-    alert("CPF inválido. Verifique o número digitado.");
+  // if (!validarCPF(cpfInput.value)) {
+  //   alert("CPF inválido. Verifique o número digitado.");
 
-    cpfInput.focus();
+  //   cpfInput.focus();
 
-    return;
-  }
+  //   return;
+  // }
 
   // Validação de telefone
   const telefone = telefoneInput.value.replace(/\D/g, "");
@@ -223,18 +235,122 @@ cadastroForm.addEventListener("submit", function (event) {
     return;
   }
 
-  /*
-        Aqui estamos apenas simulando o cadastro.
+  /* =========================
+     CAPTURA DOS DADOS
+  ========================= */
 
-        Posteriormente, os dados poderão ser enviados
-        para um backend e armazenados em um banco de dados.
-    */
+  const nome = nomeInput.value.trim();
+  const login = loginInput.value.trim();
+  const senha = senhaInput.value;
+  const email = emailInput.value.trim();
 
-  alert(
-    "Cadastro realizado com sucesso!\n\n" +
-      "O sistema ainda precisa ser conectado ao banco de dados.",
-  );
+  const cpf = cpfInput.value.replace(/\D/g, "");
+  const cepLimpo = cepInput.value.replace(/\D/g, "");
 
-  // Limpa o formulário
-  cadastroForm.reset();
+  const telefoneLimpo = telefoneInput.value.trim();
+
+  const endereco = enderecoInput.value.trim();
+  const bairro = bairroInput.value.trim();
+  const numero = numeroInput.value.trim();
+
+  // Verifica campos obrigatórios
+  if (
+    !nome ||
+    !login ||
+    !senha ||
+    !email ||
+    !cpf ||
+    !cepLimpo ||
+    !telefoneLimpo ||
+    !endereco ||
+    !bairro ||
+    !numero
+  ) {
+    alert("Preencha todos os campos obrigatórios.");
+
+    return;
+  }
+
+  /* =========================
+     CONEXÃO COM SUPABASE
+  ========================= */
+
+  try {
+    // Verifica se o Supabase está conectado
+    if (!window.supabaseClient) {
+      alert("Erro na conexão com o banco de dados.");
+
+      console.error("supabaseClient não encontrado.");
+
+      return;
+    }
+
+    // Evita múltiplos envios
+    const botaoCadastrar = cadastroForm.querySelector('button[type="submit"]');
+
+    if (botaoCadastrar) {
+      botaoCadastrar.disabled = true;
+      botaoCadastrar.textContent = "Cadastrando...";
+    }
+
+    /* =========================
+       INSERT NA TABELA USUARIO
+    ========================= */
+
+    const { data, error } = await window.supabaseClient.from("usuario").insert([
+      {
+        nome: nome,
+        login: login,
+        senha: senha,
+        email: email,
+        fone: telefoneLimpo,
+        cpf: cpf,
+        cep: cepLimpo,
+        endereco: endereco,
+        bairro: bairro,
+        numero: numero,
+        perfil: "usuario",
+      },
+    ]);
+
+    /* =========================
+       TRATAMENTO DE ERRO
+    ========================= */
+
+    if (error) {
+      console.error("Erro ao cadastrar usuário:", error);
+
+      alert(
+        "Não foi possível realizar o cadastro.\n\n" + "Erro: " + error.message,
+      );
+
+      return;
+    }
+
+    /* =========================
+       CADASTRO REALIZADO
+    ========================= */
+
+    console.log("Usuário cadastrado:", data);
+
+    alert("Cadastro realizado com sucesso!");
+
+    // Limpa o formulário
+    cadastroForm.reset();
+
+    // Volta para a página de login
+    window.location.href = "index.html";
+  } catch (erro) {
+    console.error("Erro inesperado:", erro);
+
+    alert("Ocorreu um erro inesperado durante o cadastro.");
+  } finally {
+    // Reativa o botão
+    const botaoCadastrar = cadastroForm.querySelector('button[type="submit"]');
+
+    if (botaoCadastrar) {
+      botaoCadastrar.disabled = false;
+      botaoCadastrar.textContent = "Cadastrar";
+    }
+  }
 });
