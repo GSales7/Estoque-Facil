@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Estoque Fácil - Cadastro de Fornecedor</title>
+
+    <link rel="stylesheet" href="./assets/css/cadastro.css" />
+    <link
+      rel="shortcut icon"
+      href="./assets/imgs/icon_estoque.png"
+      type="image/x-icon"
+    />
+  </head>
+
+  <body>
+    <div class="cadastro-container">
+      <!-- PAINEL LATERAL -->
+      <aside class="side-panel">
+        <div class="side-content">
+          <div class="inventory-icon">📦</div>
+
+          <h2>
+            Cadastre seus fornecedores e mantenha seus parceiros comerciais
+            organizados.
+          </h2>
+
+          <div class="decorative-line"></div>
+        </div>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="main-content">
+        <div class="cadastro-card">
+          <!-- CABEÇALHO -->
+          <header class="cadastro-header">
+            <div class="logo">📦</div>
+
+            <h1>Estoque Fácil</h1>
+
+            <p>Controle de estoque simples e eficiente</p>
+          </header>
+
+          <!-- SEÇÃO DE CADASTRO -->
+          <section class="cadastro-section">
+            <h2>Cadastrar fornecedor</h2>
+
+            <p class="subtitle">
+              Preencha os dados abaixo para cadastrar um fornecedor.
+            </p>
+
+            <form id="fornecedorForm">
+              <div class="form-grid">
+                <!-- NOME -->
+                <div class="form-group">
+                  <label for="nome"> Nome / Razão social </label>
+
+                  <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Nome do fornecedor"
+                    required
+                  />
+                </div>
+
+                <!-- CNPJ -->
+                <div class="form-group">
+                  <label for="cnpj"> CNPJ </label>
+
+                  <input
+                    type="text"
+                    id="cnpj"
+                    name="cnpj"
+                    placeholder="00.000.000/0000-00"
+                    maxlength="18"
+                    required
+                  />
+                </div>
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                  <label for="email"> E-mail </label>
+
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="fornecedor@email.com"
+                    required
+                  />
+                </div>
+
+                <!-- TELEFONE -->
+                <div class="form-group">
+                  <label for="telefone"> Telefone </label>
+
+                  <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    placeholder="(00) 00000-0000"
+                    maxlength="15"
+                    required
+                  />
+                </div>
+
+                <!-- CEP -->
+                <div class="form-group">
+                  <label for="cep"> CEP </label>
+
+                  <input
+                    type="text"
+                    id="cep"
+                    name="cep"
+                    placeholder="00000-000"
+                    maxlength="9"
+                    required
+                  />
+                </div>
+
+                <!-- ENDEREÇO -->
+                <div class="form-group">
+                  <label for="endereco"> Endereço </label>
+
+                  <input
+                    type="text"
+                    id="endereco"
+                    name="endereco"
+                    placeholder="Rua, Avenida..."
+                    required
+                  />
+                </div>
+
+                <!-- BAIRRO -->
+                <div class="form-group">
+                  <label for="bairro"> Bairro </label>
+
+                  <input
+                    type="text"
+                    id="bairro"
+                    name="bairro"
+                    placeholder="Bairro"
+                    required
+                  />
+                </div>
+
+                <!-- NÚMERO -->
+                <div class="form-group">
+                  <label for="numero"> Número </label>
+
+                  <input
+                    type="text"
+                    id="numero"
+                    name="numero"
+                    placeholder="Número do endereço"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- BOTÃO CADASTRAR -->
+              <button type="submit" class="cadastro-button">
+                Cadastrar fornecedor
+              </button>
+
+              <!-- VOLTAR -->
+              <a href="estoque.html" class="login-link">
+                Voltar para o sistema
+              </a>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./assets/js/conectar.js"></script>
+
+    <script src="./assets/js/fornecedor.js"></script>
+  </body>
+</html>

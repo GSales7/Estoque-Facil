@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Estoque Fácil - Venda</title>
+
+    <link rel="stylesheet" href="./assets/css/cadastro.css" />
+
+    <link rel="stylesheet" href="./assets/css/venda.css" />
+  </head>
+
+  <body>
+    <div class="cadastro-container">
+      <!-- PAINEL LATERAL -->
+      <aside class="side-panel">
+        <div class="side-content">
+          <div class="inventory-icon">🛒</div>
+
+          <h2>
+            Registre suas vendas e mantenha seu estoque atualizado
+            automaticamente.
+          </h2>
+
+          <div class="decorative-line"></div>
+        </div>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="main-content">
+        <div class="cadastro-card">
+          <!-- CABEÇALHO -->
+          <header class="cadastro-header">
+            <div class="logo">🛒</div>
+
+            <h1>Estoque Fácil</h1>
+
+            <p>Controle de estoque simples e eficiente</p>
+          </header>
+
+          <!-- FORMULÁRIO DE VENDA -->
+          <section class="cadastro-section">
+            <h2>Registrar venda</h2>
+
+            <p class="subtitle">
+              Selecione o usuário, o produto e informe a quantidade.
+            </p>
+
+            <form id="vendaForm">
+              <div class="form-grid">
+                <!-- USUÁRIO -->
+                <div class="form-group">
+                  <label for="usuario"> Usuário responsável </label>
+
+                  <select id="usuario" name="usuario" required>
+                    <option value="">Carregando usuários...</option>
+                  </select>
+
+                  <small id="usuarioStatus">
+                    Carregando usuários cadastrados.
+                  </small>
+                </div>
+
+                <!-- PRODUTO -->
+                <div class="form-group">
+                  <label for="produto"> Produto </label>
+
+                  <select id="produto" name="produto" required>
+                    <option value="">Carregando produtos...</option>
+                  </select>
+                </div>
+
+                <!-- QUANTIDADE -->
+                <div class="form-group">
+                  <label for="quantidade"> Quantidade </label>
+
+                  <input
+                    type="number"
+                    id="quantidade"
+                    name="quantidade"
+                    min="1"
+                    step="1"
+                    value="1"
+                    required
+                  />
+
+                  <small id="estoqueDisponivel"> Selecione um produto. </small>
+                </div>
+
+                <!-- PREÇO UNITÁRIO -->
+                <div class="form-group">
+                  <label for="precoUnitario"> Preço unitário </label>
+
+                  <input
+                    type="text"
+                    id="precoUnitario"
+                    readonly
+                    value="R$ 0,00"
+                  />
+                </div>
+
+                <!-- TOTAL -->
+                <div class="form-group">
+                  <label for="totalVenda"> Total da venda </label>
+
+                  <input type="text" id="totalVenda" readonly value="R$ 0,00" />
+                </div>
+              </div>
+
+              <!-- BOTÃO -->
+              <button
+                type="submit"
+                id="registrarVendaButton"
+                class="cadastro-button"
+              >
+                Registrar venda
+              </button>
+
+              <!-- VOLTAR -->
+              <a href="estoque.html" class="login-link">
+                Voltar para o sistema
+              </a>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./assets/js/conectar.js"></script>
+
+    <script src="./assets/js/venda.js"></script>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+/* =========================
+   BOTÃO NOVO FORNECEDOR
+========================= */
+
+.novo-fornecedor-button {
+  margin-top: 10px;
+
+  width: 100%;
+
+  padding: 12px;
+
+  border: 1px dashed #2563eb;
+
+  border-radius: 8px;
+
+  background-color: transparent;
+
+  color: #2563eb;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.novo-fornecedor-button:hover {
+  background-color: #eff6ff;
+}
+
+/* =========================
+   STATUS DO FORNECEDOR
+========================= */
+
+#fornecedorStatus {
+  display: block;
+
+  margin-top: 8px;
+
+  font-size: 12px;
+
+  color: #666;
+}
+
+/* =========================
+   MODAL OVERLAY
+========================= */
+
+.modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  display: none;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 20px;
+
+  background-color: rgba(0, 0, 0, 0.65);
+
+  z-index: 9999;
+
+  overflow-y: auto;
+}
+
+/* Modal aberto */
+
+.modal-overlay.modal-active {
+  display: flex;
+}
+
+/* =========================
+   CONTAINER DO MODAL
+========================= */
+
+.modal-card {
+  width: 100%;
+
+  max-width: 700px;
+
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background-color: #ffffff;
+
+  border-radius: 14px;
+
+  padding: 25px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   CABEÇALHO DO MODAL
+========================= */
+
+.modal-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.modal-header h2 {
+  margin: 0 0 8px;
+
+  color: #1f2937;
+}
+
+.modal-header p {
+  margin: 0;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+/* =========================
+   BOTÃO FECHAR
+========================= */
+
+.modal-close-button {
+  width: 36px;
+
+  height: 36px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background-color: #f3f4f6;
+
+  color: #374151;
+
+  font-size: 25px;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+}
+
+.modal-close-button:hover {
+  background-color: #e5e7eb;
+}
+
+/* =========================
+   GRID DO FORMULÁRIO
+========================= */
+
+.modal-form-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 18px;
+}
+
+/* =========================
+   BOTÕES DO MODAL
+========================= */
+
+.modal-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+.modal-actions button {
+  padding: 12px 20px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+/* Cancelar */
+
+.modal-cancel-button {
+  border: 1px solid #d1d5db;
+
+  background-color: #ffffff;
+
+  color: #374151;
+}
+
+.modal-cancel-button:hover {
+  background-color: #f3f4f6;
+}
+
+/* Salvar */
+
+.modal-save-button {
+  border: none;
+
+  background-color: #2563eb;
+
+  color: #ffffff;
+}
+
+.modal-save-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Botão desabilitado */
+
+.modal-save-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 600px) {
+  .modal-card {
+    padding: 18px;
+  }
+
+  .modal-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+}
