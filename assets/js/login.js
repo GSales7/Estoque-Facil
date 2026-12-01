@@ -3,23 +3,28 @@
 ========================= */
 
 const senhaInput = document.getElementById("senha");
+
 const togglePassword = document.getElementById("togglePassword");
 
 togglePassword.addEventListener("click", function () {
   if (senhaInput.type === "password") {
     senhaInput.type = "text";
+
     togglePassword.textContent = "🙈";
+
     togglePassword.setAttribute("aria-label", "Ocultar senha");
   } else {
     senhaInput.type = "password";
+
     togglePassword.textContent = "👁";
+
     togglePassword.setAttribute("aria-label", "Mostrar senha");
   }
 });
 
 /* =========================
-   LOGIN - CONSULTA DIRETA
-   NA TABELA usuario
+   LOGIN
+   CONSULTA DIRETA NA TABELA usuario
 ========================= */
 
 const loginForm = document.getElementById("loginForm");
@@ -28,19 +33,29 @@ loginForm.addEventListener("submit", async function (event) {
   // Impede o recarregamento da página
   event.preventDefault();
 
-  // Obtém os valores digitados
+  /* =========================
+           CAPTURAR DADOS
+        ========================= */
+
   const usuario = document.getElementById("usuario").value.trim();
+
   const senha = senhaInput.value;
 
-  // Verifica se os campos estão preenchidos
+  /* =========================
+           VALIDAR CAMPOS
+        ========================= */
+
   if (usuario === "" || senha === "") {
     alert("Por favor, preencha todos os campos.");
 
     return;
   }
 
+  /* =========================
+           CONSULTA NO SUPABASE
+        ========================= */
+
   try {
-    // Consulta diretamente a tabela usuario
     const { data, error } = await window.supabaseClient
       .from("usuario")
       .select("id, login, nome, email, perfil")
@@ -48,7 +63,10 @@ loginForm.addEventListener("submit", async function (event) {
       .eq("senha", senha)
       .maybeSingle();
 
-    // Verifica se ocorreu algum erro na consulta
+    /* =========================
+               VERIFICAR ERRO
+            ========================= */
+
     if (error) {
       console.error("Erro na consulta:", error);
 
@@ -57,29 +75,51 @@ loginForm.addEventListener("submit", async function (event) {
       return;
     }
 
-    // Verifica se encontrou um usuário
+    /* =========================
+               LOGIN ENCONTRADO
+            ========================= */
+
     if (data) {
-      // Guarda os dados do usuário logado
+      /*
+                    Armazena os dados do usuário
+                    na sessão do navegador.
+                */
+
       sessionStorage.setItem("usuarioLogado", JSON.stringify(data));
 
-      alert("Login realizado com sucesso!");
+      /* =========================
+                   CONFIRMAÇÃO
+                ========================= */
 
-      // Redireciona para a página principal
-      window.location.href = "estoque.html";
+      alert(
+        "Login realizado com sucesso!\n\n" + "Bem-vindo, " + data.nome + "!",
+      );
+
+      /* =========================
+                   REDIRECIONAMENTO
+                ========================= */
+
+      window.location.href = "index.html";
     } else {
-      // Caso login ou senha não correspondam
+      /* =========================
+                   LOGIN NÃO ENCONTRADO
+                ========================= */
+
       alert("Login ou senha incorretos.");
     }
   } catch (erro) {
-    // Trata erros inesperados
+    /* =========================
+               ERRO INESPERADO
+            ========================= */
+
     console.error("Erro inesperado no login:", erro);
 
-    alert("Não foi possível realizar o login. Tente novamente.");
+    alert("Não foi possível realizar o login. " + "Tente novamente.");
   }
 });
 
 /* =========================
-   CADASTRO
+   BOTÃO CADASTRAR-SE
 ========================= */
 
 const registerButton = document.getElementById("registerButton");
@@ -93,9 +133,9 @@ registerButton.addEventListener("click", function () {
 
    Mantido como comentário para estudo e comparação.
 
-   Este método utiliza o sistema de autenticação nativo
-   do Supabase, em vez de consultar a tabela usuario.
-
+   Este método utiliza o sistema de autenticação
+   nativo do Supabase, em vez de consultar diretamente
+   a tabela usuario.
 ========================================================= */
 
 /*
@@ -104,8 +144,11 @@ loginForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    const usuario = document.getElementById("usuario").value.trim();
-    const senha = senhaInput.value;
+    const usuario =
+        document.getElementById("usuario").value.trim();
+
+    const senha =
+        senhaInput.value;
 
     if (usuario === "" || senha === "") {
 
@@ -130,13 +173,17 @@ loginForm.addEventListener("submit", async function (event) {
             await window.supabaseClient.auth.signInWithPassword({
 
                 email: usuario,
+
                 password: senha
 
             });
 
         if (error) {
 
-            console.error("Erro na autenticação:", error);
+            console.error(
+                "Erro na autenticação:",
+                error
+            );
 
             alert("E-mail ou senha incorretos.");
 
@@ -148,15 +195,21 @@ loginForm.addEventListener("submit", async function (event) {
 
             alert("Login realizado com sucesso!");
 
-            window.location.href = "estoque.html";
+            window.location.href = "dashboard.html";
 
         }
 
     } catch (erro) {
 
-        console.error("Erro inesperado no login:", erro);
+        console.error(
+            "Erro inesperado:",
+            erro
+        );
 
-        alert("Não foi possível realizar o login. Tente novamente.");
+        alert(
+            "Não foi possível realizar o login. " +
+            "Tente novamente."
+        );
 
     }
 
