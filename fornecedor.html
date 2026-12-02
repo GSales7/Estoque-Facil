@@ -2,12 +2,12 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Estoque Fácil - Cadastro de Fornecedor</title>
+    <title>Estoque Fácil - Gerenciar Fornecedores</title>
 
-    <link rel="stylesheet" href="./assets/css/cadastro.css" />
+    <link rel="stylesheet" href="./assets/css/fornecedor.css" />
+
     <link
       rel="shortcut icon"
       href="./assets/imgs/icon_estoque.png"
@@ -16,167 +16,205 @@
   </head>
 
   <body>
-    <div class="cadastro-container">
-      <!-- PAINEL LATERAL -->
-      <aside class="side-panel">
-        <div class="side-content">
-          <div class="inventory-icon">📦</div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">📦</span>
 
-          <h2>
-            Cadastre seus fornecedores e mantenha seus parceiros comerciais
-            organizados.
-          </h2>
-
-          <div class="decorative-line"></div>
+        <div>
+          <h1>Estoque Fácil</h1>
+          <p>Gerenciamento de fornecedores</p>
         </div>
-      </aside>
+      </div>
 
-      <!-- CONTEÚDO PRINCIPAL -->
-      <main class="main-content">
-        <div class="cadastro-card">
-          <!-- CABEÇALHO -->
-          <header class="cadastro-header">
-            <div class="logo">📦</div>
+      <a href="admin.html" class="back-button"> ← Painel administrativo </a>
+    </header>
 
-            <h1>Estoque Fácil</h1>
+    <main class="container">
+      <section class="page-heading">
+        <div>
+          <span class="eyebrow">PAINEL ADMINISTRATIVO</span>
 
-            <p>Controle de estoque simples e eficiente</p>
-          </header>
+          <h2>Fornecedores</h2>
 
-          <!-- SEÇÃO DE CADASTRO -->
-          <section class="cadastro-section">
-            <h2>Cadastrar fornecedor</h2>
-
-            <p class="subtitle">
-              Preencha os dados abaixo para cadastrar um fornecedor.
-            </p>
-
-            <form id="fornecedorForm">
-              <div class="form-grid">
-                <!-- NOME -->
-                <div class="form-group">
-                  <label for="nome"> Nome / Razão social </label>
-
-                  <input
-                    type="text"
-                    id="nome"
-                    name="nome"
-                    placeholder="Nome do fornecedor"
-                    required
-                  />
-                </div>
-
-                <!-- CNPJ -->
-                <div class="form-group">
-                  <label for="cnpj"> CNPJ </label>
-
-                  <input
-                    type="text"
-                    id="cnpj"
-                    name="cnpj"
-                    placeholder="00.000.000/0000-00"
-                    maxlength="18"
-                    required
-                  />
-                </div>
-
-                <!-- EMAIL -->
-                <div class="form-group">
-                  <label for="email"> E-mail </label>
-
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="fornecedor@email.com"
-                    required
-                  />
-                </div>
-
-                <!-- TELEFONE -->
-                <div class="form-group">
-                  <label for="telefone"> Telefone </label>
-
-                  <input
-                    type="tel"
-                    id="telefone"
-                    name="telefone"
-                    placeholder="(00) 00000-0000"
-                    maxlength="15"
-                    required
-                  />
-                </div>
-
-                <!-- CEP -->
-                <div class="form-group">
-                  <label for="cep"> CEP </label>
-
-                  <input
-                    type="text"
-                    id="cep"
-                    name="cep"
-                    placeholder="00000-000"
-                    maxlength="9"
-                    required
-                  />
-                </div>
-
-                <!-- ENDEREÇO -->
-                <div class="form-group">
-                  <label for="endereco"> Endereço </label>
-
-                  <input
-                    type="text"
-                    id="endereco"
-                    name="endereco"
-                    placeholder="Rua, Avenida..."
-                    required
-                  />
-                </div>
-
-                <!-- BAIRRO -->
-                <div class="form-group">
-                  <label for="bairro"> Bairro </label>
-
-                  <input
-                    type="text"
-                    id="bairro"
-                    name="bairro"
-                    placeholder="Bairro"
-                    required
-                  />
-                </div>
-
-                <!-- NÚMERO -->
-                <div class="form-group">
-                  <label for="numero"> Número </label>
-
-                  <input
-                    type="text"
-                    id="numero"
-                    name="numero"
-                    placeholder="Número do endereço"
-                    required
-                  />
-                </div>
-              </div>
-
-              <!-- BOTÃO CADASTRAR -->
-              <button type="submit" class="cadastro-button">
-                Cadastrar fornecedor
-              </button>
-
-              <!-- VOLTAR -->
-              <a href="admin.html" class="login-link">
-                Voltar para o sistema
-              </a>
-            </form>
-          </section>
+          <p>Consulte, cadastre, edite ou exclua fornecedores.</p>
         </div>
-      </main>
+
+        <button type="button" id="novoFornecedorButton" class="primary-button">
+          + Novo fornecedor
+        </button>
+      </section>
+
+      <!-- PESQUISA -->
+
+      <section class="toolbar">
+        <div class="search-box">
+          <span>🔎</span>
+
+          <input
+            type="search"
+            id="pesquisaFornecedor"
+            placeholder="Pesquisar por nome ou CNPJ..."
+          />
+        </div>
+
+        <span id="suppliersCount"> Carregando fornecedores... </span>
+      </section>
+
+      <!-- LISTAGEM -->
+
+      <section id="suppliersContainer" class="suppliers-grid">
+        <p class="loading-message">Carregando fornecedores...</p>
+      </section>
+    </main>
+
+    <!-- =====================================================
+     MODAL CADASTRAR / EDITAR FORNECEDOR
+===================================================== -->
+
+    <div id="fornecedorModal" class="modal-overlay" aria-hidden="true">
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalFornecedorTitulo"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="modalFornecedorTitulo">Cadastrar fornecedor</h2>
+
+            <p>Preencha as informações do fornecedor.</p>
+          </div>
+
+          <button
+            type="button"
+            id="fecharFornecedorModal"
+            class="close-button"
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="fornecedorForm">
+          <input type="hidden" id="id_fornecedor" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nome">Nome / Razão social</label>
+
+              <input type="text" id="nome" required />
+            </div>
+
+            <div class="form-group">
+              <label for="cnpj">CNPJ</label>
+
+              <input
+                type="text"
+                id="cnpj"
+                maxlength="18"
+                placeholder="00.000.000/0000-00"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail</label>
+
+              <input type="email" id="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="telefone">Telefone</label>
+
+              <input
+                type="tel"
+                id="telefone"
+                maxlength="15"
+                placeholder="(00) 00000-0000"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="cep">CEP</label>
+
+              <input
+                type="text"
+                id="cep"
+                maxlength="9"
+                placeholder="00000-000"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="endereco">Endereço</label>
+
+              <input type="text" id="endereco" required />
+            </div>
+
+            <div class="form-group">
+              <label for="bairro">Bairro</label>
+
+              <input type="text" id="bairro" required />
+            </div>
+
+            <div class="form-group">
+              <label for="numero">Número</label>
+
+              <input type="text" id="numero" required />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              id="cancelarFornecedorModal"
+              class="secondary-button"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              id="salvarFornecedorButton"
+              class="primary-button"
+            >
+              Cadastrar fornecedor
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =====================================================
+     MODAL DE EXCLUSÃO
+===================================================== -->
+
+    <div id="deleteModal" class="modal-overlay" aria-hidden="true">
+      <div class="modal-card delete-card" role="dialog" aria-modal="true">
+        <div class="delete-icon">🗑️</div>
+
+        <h2>Excluir fornecedor?</h2>
+
+        <p id="deleteMessage">
+          Tem certeza de que deseja excluir este fornecedor?
+        </p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelarExclusao" class="secondary-button">
+            Cancelar
+          </button>
+
+          <button type="button" id="confirmarExclusao" class="danger-button">
+            Excluir fornecedor
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- SUPABASE -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script src="./assets/js/conectar.js"></script>
