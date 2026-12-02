@@ -713,7 +713,7 @@ produtoForm.addEventListener("submit", async function (event) {
       fornecedores.length + " fornecedor(es) disponível(is).";
 
     // Retorna para o sistema
-    window.location.href = "estoque.html";
+    window.location.href = "admin.html";
   } catch (erro) {
     console.error("Erro inesperado:", erro);
 

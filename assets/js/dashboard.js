@@ -341,23 +341,28 @@ function configurarCabecalho() {
     userInfo.textContent = "";
 
     loginButton.classList.remove("hidden");
-
     adminButton.classList.add("hidden");
-
     logoutButton.classList.add("hidden");
 
     return;
   }
 
   loginButton.classList.add("hidden");
-
   logoutButton.classList.remove("hidden");
 
   userInfo.textContent = "Olá, " + usuarioLogado.nome;
 
-  /* VERIFICAR ADMINISTRADOR */
+  /* VERIFICAR PERFIL DO USUÁRIO */
 
-  if (String(usuarioLogado.perfil).toLowerCase() === "adm") {
+  const perfil = String(usuarioLogado.perfil || "")
+    .trim()
+    .toLowerCase();
+
+  const perfisAdministradores = ["adm", "admin", "administrador"];
+
+  const ehAdministrador = perfisAdministradores.includes(perfil);
+
+  if (ehAdministrador) {
     adminButton.classList.remove("hidden");
   } else {
     adminButton.classList.add("hidden");
@@ -379,19 +384,32 @@ loginButton.addEventListener("click", function () {
 adminButton.addEventListener("click", function () {
   const usuarioLogado = obterUsuarioLogado();
 
+  /* VERIFICAR SE ESTÁ LOGADO */
+
   if (!usuarioLogado) {
     window.location.href = "login.html";
-
     return;
   }
 
-  if (String(usuarioLogado.perfil).toLowerCase() !== "adm") {
+  /* VERIFICAR PERMISSÃO */
+
+  const perfil = String(usuarioLogado.perfil || "")
+    .trim()
+    .toLowerCase();
+
+  const perfisAdministradores = ["adm", "admin", "administrador"];
+
+  const ehAdministrador = perfisAdministradores.includes(perfil);
+
+  if (!ehAdministrador) {
     alert("Você não possui permissão para acessar o painel administrativo.");
 
     return;
   }
 
-  window.location.href = "produto.html";
+  /* REDIRECIONAR PARA O PAINEL */
+
+  window.location.href = "admin.html";
 });
 
 /* =========================================================

@@ -349,7 +349,7 @@ fornecedorForm.addEventListener("submit", async function (event) {
     fornecedorForm.reset();
 
     // Retorna para a página principal
-    window.location.href = "estoque.html";
+    window.location.href = "admin.html";
   } catch (erro) {
     console.error("Erro inesperado:", erro);
 

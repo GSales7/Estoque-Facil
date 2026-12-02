@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Estoque Fácil - Painel Administrativo</title>
+
+    <link rel="stylesheet" href="./assets/css/admin.css" />
+
+    <link
+      rel="shortcut icon"
+      href="./assets/imgs/icon_estoque.png"
+      type="image/x-icon"
+    />
+  </head>
+
+  <body>
+    <header class="admin-header">
+      <div class="brand">
+        <div class="brand-icon">📦</div>
+
+        <div>
+          <h1>Estoque Fácil</h1>
+          <p>Painel administrativo</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="userInfo" class="user-info"></span>
+
+        <button type="button" id="logoutButton" class="logout-button">
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="welcome-section">
+        <span class="welcome-label">ÁREA ADMINISTRATIVA</span>
+
+        <h2>Bem-vindo ao painel!</h2>
+
+        <p>Gerencie os produtos e fornecedores da sua loja em um só lugar.</p>
+      </section>
+
+      <section class="management-section">
+        <h2>Gerenciamento</h2>
+
+        <p class="section-description">Escolha qual área deseja acessar.</p>
+
+        <div class="management-grid">
+          <!-- PRODUTOS -->
+
+          <article class="management-card product-card">
+            <div class="card-icon product-icon">📦</div>
+
+            <div class="card-content">
+              <h3>Produtos</h3>
+
+              <p>
+                Consulte os produtos cadastrados, cadastre novos itens, altere
+                informações ou exclua produtos.
+              </p>
+            </div>
+
+            <a href="./produto.html" class="access-button product-button">
+              Gerenciar produtos
+              <span>→</span>
+            </a>
+          </article>
+
+          <!-- FORNECEDORES -->
+
+          <article class="management-card supplier-card">
+            <div class="card-icon supplier-icon">🚚</div>
+
+            <div class="card-content">
+              <h3>Fornecedores</h3>
+
+              <p>
+                Consulte os fornecedores cadastrados, adicione novos
+                fornecedores, altere informações ou exclua registros.
+              </p>
+            </div>
+
+            <a href="./fornecedor.html" class="access-button supplier-button">
+              Gerenciar fornecedores
+              <span>→</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="back-section">
+        <a href="./index.html" class="back-link"> ← Voltar para a loja </a>
+      </section>
+    </main>
+
+    <footer class="admin-footer">
+      <p>© 2026 Estoque Fácil | Painel Administrativo</p>
+    </footer>
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./assets/js/conectar.js"></script>
+
+    <script src="./assets/js/admin.js"></script>
+  </body>
+</html>

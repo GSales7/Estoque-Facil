@@ -34,16 +34,16 @@ loginForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
   /* =========================
-           CAPTURAR DADOS
-        ========================= */
+       CAPTURAR DADOS
+    ========================= */
 
   const usuario = document.getElementById("usuario").value.trim();
 
   const senha = senhaInput.value;
 
   /* =========================
-           VALIDAR CAMPOS
-        ========================= */
+       VALIDAR CAMPOS
+    ========================= */
 
   if (usuario === "" || senha === "") {
     alert("Por favor, preencha todos os campos.");
@@ -52,8 +52,8 @@ loginForm.addEventListener("submit", async function (event) {
   }
 
   /* =========================
-           CONSULTA NO SUPABASE
-        ========================= */
+       CONSULTA NO SUPABASE
+    ========================= */
 
   try {
     const { data, error } = await window.supabaseClient
@@ -64,8 +64,8 @@ loginForm.addEventListener("submit", async function (event) {
       .maybeSingle();
 
     /* =========================
-               VERIFICAR ERRO
-            ========================= */
+           VERIFICAR ERRO
+        ========================= */
 
     if (error) {
       console.error("Erro na consulta:", error);
@@ -76,41 +76,56 @@ loginForm.addEventListener("submit", async function (event) {
     }
 
     /* =========================
-               LOGIN ENCONTRADO
-            ========================= */
+           LOGIN ENCONTRADO
+        ========================= */
 
     if (data) {
       /*
-                    Armazena os dados do usuário
-                    na sessão do navegador.
-                */
+                Armazena os dados do usuário
+                na sessão do navegador.
+            */
 
       sessionStorage.setItem("usuarioLogado", JSON.stringify(data));
 
       /* =========================
-                   CONFIRMAÇÃO
-                ========================= */
+               IDENTIFICAR PERFIL
+            ========================= */
 
-      alert(
-        "Login realizado com sucesso!\n\n" + "Bem-vindo, " + data.nome + "!",
-      );
+      const perfil = String(data.perfil || "")
+        .trim()
+        .toLowerCase();
 
       /* =========================
-                   REDIRECIONAMENTO
-                ========================= */
+               REDIRECIONAMENTO
+            ========================= */
 
-      window.location.href = "index.html";
+      if (perfil === "admin") {
+        alert(
+          "Login realizado com sucesso!\n\n" +
+            "Bem-vindo ao painel administrativo, " +
+            data.nome +
+            "!",
+        );
+
+        window.location.href = "admin.html";
+      } else {
+        alert(
+          "Login realizado com sucesso!\n\n" + "Bem-vindo, " + data.nome + "!",
+        );
+
+        window.location.href = "index.html";
+      }
     } else {
       /* =========================
-                   LOGIN NÃO ENCONTRADO
-                ========================= */
+               LOGIN NÃO ENCONTRADO
+            ========================= */
 
       alert("Login ou senha incorretos.");
     }
   } catch (erro) {
     /* =========================
-               ERRO INESPERADO
-            ========================= */
+           ERRO INESPERADO
+        ========================= */
 
     console.error("Erro inesperado no login:", erro);
 
