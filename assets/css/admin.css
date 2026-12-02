@@ -295,14 +295,34 @@ body {
 }
 
 .back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
   color: var(--primary);
+  background: #dbeafe;
+
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;
+
+  padding: 11px 18px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+
+  transition: 0.2s;
 }
 
 .back-link:hover {
-  text-decoration: underline;
+  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+  text-decoration: none;
+}
+
+.back-link:active {
+  transform: scale(0.98);
 }
 
 /* =========================
@@ -320,6 +340,20 @@ body {
 
   color: var(--text-light);
   font-size: 13px;
+}
+
+/* =========================
+   ACESSIBILIDADE E FOCO
+========================= */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.logout-button:focus-visible {
+  outline-color: #fca5a5;
 }
 
 /* =========================
@@ -361,5 +395,24 @@ body {
 
   .management-card {
     padding: 22px;
+  }
+
+  .back-link {
+    width: 100%;
+  }
+}
+
+/* =========================
+   REDUÇÃO DE MOVIMENTO
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
