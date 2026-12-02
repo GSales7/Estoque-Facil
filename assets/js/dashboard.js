@@ -442,9 +442,9 @@ async function carregarProdutos() {
 
     const { data, error } = await window.supabaseClient
       .from("produtos")
-      .select("id_produto, produto, quantidade, preco, imagem")
+      .select("id_produto, produto, quantidade, preco, imagem, status")
+      .eq("status", true)
       .order("produto");
-
     if (error) {
       throw error;
     }
@@ -1003,8 +1003,10 @@ async function validarEstoqueAtual() {
 
   const { data, error } = await window.supabaseClient
     .from("produtos")
-    .select("id_produto, produto, quantidade, preco")
+    .select("id_produto, produto, quantidade, preco, status")
     .in("id_produto", idsProdutos);
+
+  /* VERIFICAR ERRO NA CONSULTA */
 
   if (error) {
     throw new Error("Não foi possível consultar o estoque atualizado.");
@@ -1014,48 +1016,48 @@ async function validarEstoqueAtual() {
 
   const inconsistencias = [];
 
-  carrinho.forEach(function (item) {
+  /* VERIFICAR CADA PRODUTO DO CARRINHO */
+
+  for (const item of carrinho) {
     const produtoBanco = produtosBanco.find(function (produto) {
       return String(produto.id_produto) === String(item.id_produto);
     });
 
-    if (!produtoBanco) {
-      inconsistencias.push(item.produto + ": produto não encontrado no banco.");
+    /* VERIFICAR SE O PRODUTO EXISTE */
 
-      return;
+    if (!produtoBanco) {
+      inconsistencias.push(`${item.produto} não foi encontrado no estoque.`);
+
+      continue;
     }
 
-    const estoqueAtual = Number(produtoBanco.quantidade);
+    /* VERIFICAR STATUS */
 
-    if (Number(item.quantidade) > estoqueAtual) {
+    if (produtoBanco.status !== true) {
       inconsistencias.push(
-        item.produto +
-          ": você solicitou " +
-          item.quantidade +
-          ", mas existem apenas " +
-          estoqueAtual +
-          " unidades disponíveis.",
+        `${produtoBanco.produto} não está mais disponível para venda.`,
+      );
+
+      continue;
+    }
+
+    /* VERIFICAR QUANTIDADE DISPONÍVEL */
+
+    if (Number(item.quantidade) > Number(produtoBanco.quantidade)) {
+      inconsistencias.push(
+        `Estoque insuficiente para ${produtoBanco.produto}. ` +
+          `Disponível: ${produtoBanco.quantidade} unidade(s).`,
       );
     }
-  });
-
-  if (inconsistencias.length > 0) {
-    return {
-      valido: false,
-
-      mensagens: inconsistencias,
-
-      produtosBanco: produtosBanco,
-    };
   }
 
-  return {
-    valido: true,
+  /* RETORNAR INCONSISTÊNCIAS */
 
-    mensagens: [],
+  if (inconsistencias.length > 0) {
+    throw new Error(inconsistencias.join("\n"));
+  }
 
-    produtosBanco: produtosBanco,
-  };
+  return produtosBanco;
 }
 
 /* =========================================================

@@ -1,736 +1,794 @@
-/* =========================
-   ELEMENTOS - PRODUTO
-========================= */
+/* =========================================================
+   ESTOQUE FÁCIL - GERENCIAMENTO DE PRODUTOS
+   Controle de produtos ativos e inativos
+========================================================= */
+
+/* ELEMENTOS */
+
+const productsContainer = document.getElementById("productsContainer");
+const productsCount = document.getElementById("productsCount");
+const pesquisaProduto = document.getElementById("pesquisaProduto");
+
+const novoProdutoButton = document.getElementById("novoProdutoButton");
+
+const produtoModal = document.getElementById("produtoModal");
+const fecharProdutoModal = document.getElementById("fecharProdutoModal");
+const cancelarProdutoModal = document.getElementById("cancelarProdutoModal");
 
 const produtoForm = document.getElementById("produtoForm");
+const modalProdutoTitulo = document.getElementById("modalProdutoTitulo");
+const salvarProdutoButton = document.getElementById("salvarProdutoButton");
 
+const idProdutoInput = document.getElementById("id_produto");
 const produtoInput = document.getElementById("produto");
 const quantidadeInput = document.getElementById("quantidade");
 const loteInput = document.getElementById("lote");
 const validadeInput = document.getElementById("validade");
-
-const fornecedorInput = document.getElementById("fornecedor");
-const listaFornecedores = document.getElementById("listaFornecedores");
-const idFornecedorInput = document.getElementById("id_fornecedor");
-const fornecedorStatus = document.getElementById("fornecedorStatus");
-
 const precoInput = document.getElementById("preco");
 const imagemInput = document.getElementById("imagem");
 
-/* =========================
-   ELEMENTOS - MODAL
-========================= */
+const fornecedorInput = document.getElementById("fornecedor");
+const idFornecedorInput = document.getElementById("id_fornecedor");
+const listaFornecedores = document.getElementById("listaFornecedores");
+const fornecedorStatus = document.getElementById("fornecedorStatus");
 
-const modalFornecedor = document.getElementById("modalFornecedor");
+const deleteModal = document.getElementById("deleteModal");
+const deleteMessage = document.getElementById("deleteMessage");
+const cancelarExclusao = document.getElementById("cancelarExclusao");
+const confirmarExclusao = document.getElementById("confirmarExclusao");
 
-const abrirModalFornecedorButton = document.getElementById(
-  "abrirModalFornecedor",
-);
+/* DADOS */
 
-const fecharModalFornecedorButton = document.getElementById(
-  "fecharModalFornecedor",
-);
-
-const cancelarNovoFornecedorButton = document.getElementById(
-  "cancelarNovoFornecedor",
-);
-
-const novoFornecedorForm = document.getElementById("novoFornecedorForm");
-
-const novoFornecedorNomeInput = document.getElementById("novoFornecedorNome");
-
-const novoFornecedorCnpjInput = document.getElementById("novoFornecedorCnpj");
-
-const novoFornecedorEmailInput = document.getElementById("novoFornecedorEmail");
-
-const novoFornecedorTelefoneInput = document.getElementById(
-  "novoFornecedorTelefone",
-);
-
-const novoFornecedorCepInput = document.getElementById("novoFornecedorCep");
-
-const novoFornecedorEnderecoInput = document.getElementById(
-  "novoFornecedorEndereco",
-);
-
-const novoFornecedorBairroInput = document.getElementById(
-  "novoFornecedorBairro",
-);
-
-const novoFornecedorNumeroInput = document.getElementById(
-  "novoFornecedorNumero",
-);
-
-const salvarNovoFornecedorButton = document.getElementById(
-  "salvarNovoFornecedor",
-);
-
-/* =========================
-   LISTA DE FORNECEDORES
-========================= */
-
+let produtos = [];
 let fornecedores = [];
+let produtoParaExcluir = null;
 
-/* =========================
-   BUSCAR FORNECEDORES
-========================= */
+/* =========================================================
+   UTILITÁRIOS
+========================================================= */
 
-async function carregarFornecedores() {
-  try {
-    if (!window.supabaseClient) {
-      fornecedorStatus.textContent = "Erro na conexão com o banco de dados.";
-
-      console.error("supabaseClient não encontrado.");
-
-      return;
-    }
-
-    const { data, error } = await window.supabaseClient
-      .from("fornecedor")
-      .select("id_fornecedor, nome, cnpj")
-      .order("nome");
-
-    if (error) {
-      console.error("Erro ao buscar fornecedores:", error);
-
-      fornecedorStatus.textContent =
-        "Não foi possível carregar os fornecedores.";
-
-      return;
-    }
-
-    fornecedores = data || [];
-
-    atualizarListaFornecedores();
-  } catch (erro) {
-    console.error("Erro inesperado ao carregar fornecedores:", erro);
-
-    fornecedorStatus.textContent = "Erro ao carregar fornecedores.";
-  }
+function formatarMoeda(valor) {
+  return Number(valor || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
 }
 
-/* =========================
-   ATUALIZAR DATALIST
-========================= */
+function escaparHTML(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, function (caractere) {
+    const caracteres = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;",
+    };
 
-function atualizarListaFornecedores() {
+    return caracteres[caractere];
+  });
+}
+
+function formatarData(data) {
+  if (!data) return "Não informada";
+
+  const partes = String(data).split("-");
+
+  if (partes.length !== 3) return data;
+
+  return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+function abrirModal(modal) {
+  modal.classList.add("modal-active");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function fecharModal(modal) {
+  modal.classList.remove("modal-active");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+/* =========================================================
+   VERIFICAR ADMINISTRADOR
+========================================================= */
+
+function verificarAdministrador() {
+  let usuarioLogado;
+
+  try {
+    usuarioLogado = JSON.parse(sessionStorage.getItem("usuarioLogado"));
+  } catch (erro) {
+    usuarioLogado = null;
+  }
+
+  if (!usuarioLogado) {
+    window.location.href = "login.html";
+    return false;
+  }
+
+  const perfil = String(usuarioLogado.perfil || "")
+    .trim()
+    .toLowerCase();
+
+  const perfisAdministradores = ["adm", "admin", "administrador"];
+
+  if (!perfisAdministradores.includes(perfil)) {
+    alert("Acesso negado! Você não possui permissão de administrador.");
+    window.location.href = "index.html";
+    return false;
+  }
+
+  return true;
+}
+
+/* =========================================================
+   CARREGAR FORNECEDORES
+========================================================= */
+
+async function carregarFornecedores() {
+  const { data, error } = await window.supabaseClient
+    .from("fornecedor")
+    .select("id_fornecedor, nome, cnpj")
+    .order("nome");
+
+  if (error) {
+    console.error("Erro ao carregar fornecedores:", error);
+    fornecedorStatus.textContent = "Não foi possível carregar os fornecedores.";
+    return;
+  }
+
+  fornecedores = data || [];
+
   listaFornecedores.innerHTML = "";
 
   fornecedores.forEach(function (fornecedor) {
-    const opcao = document.createElement("option");
+    const option = document.createElement("option");
 
-    opcao.value = criarNomeCompletoFornecedor(fornecedor);
+    option.value = fornecedor.nome + " - CNPJ: " + fornecedor.cnpj;
 
-    listaFornecedores.appendChild(opcao);
+    listaFornecedores.appendChild(option);
   });
 
-  if (fornecedores.length > 0) {
-    fornecedorStatus.textContent =
-      fornecedores.length + " fornecedor(es) disponível(is).";
-  } else {
-    fornecedorStatus.textContent = "Nenhum fornecedor cadastrado.";
-  }
+  fornecedorStatus.textContent =
+    fornecedores.length + " fornecedor(es) disponível(is).";
 }
 
-/* =========================
-   NOME COMPLETO DO FORNECEDOR
-========================= */
-
-function criarNomeCompletoFornecedor(fornecedor) {
-  return fornecedor.nome + " - CNPJ: " + fornecedor.cnpj;
-}
-
-/* =========================
-   IDENTIFICAR FORNECEDOR
-========================= */
+/* IDENTIFICAR FORNECEDOR SELECIONADO */
 
 fornecedorInput.addEventListener("input", function () {
-  // Limpa o ID enquanto o usuário digita
   idFornecedorInput.value = "";
 
-  // Procura um fornecedor que corresponda exatamente
-  const fornecedorSelecionado = fornecedores.find(function (fornecedor) {
-    return criarNomeCompletoFornecedor(fornecedor) === fornecedorInput.value;
+  const selecionado = fornecedores.find(function (fornecedor) {
+    return (
+      fornecedorInput.value === fornecedor.nome + " - CNPJ: " + fornecedor.cnpj
+    );
   });
 
-  if (fornecedorSelecionado) {
-    idFornecedorInput.value = fornecedorSelecionado.id_fornecedor;
+  if (selecionado) {
+    idFornecedorInput.value = selecionado.id_fornecedor;
 
     fornecedorStatus.textContent =
-      "Fornecedor selecionado: " + fornecedorSelecionado.nome;
+      "Fornecedor selecionado: " + selecionado.nome;
   } else {
-    fornecedorStatus.textContent =
-      "Selecione um fornecedor da lista ou cadastre um novo.";
+    fornecedorStatus.textContent = "Selecione um fornecedor cadastrado.";
   }
 });
 
-/* =========================
-   ABRIR MODAL
-========================= */
+/* =========================================================
+   CONSULTAR PRODUTOS
+   ADMINISTRADOR VISUALIZA ATIVOS E INATIVOS
+========================================================= */
 
-function abrirModalFornecedor() {
-  modalFornecedor.classList.add("modal-active");
-
-  modalFornecedor.setAttribute("aria-hidden", "false");
-
-  novoFornecedorNomeInput.focus();
-}
-
-/* =========================
-   FECHAR MODAL
-========================= */
-
-function fecharModalFornecedor() {
-  modalFornecedor.classList.remove("modal-active");
-
-  modalFornecedor.setAttribute("aria-hidden", "true");
-}
-
-abrirModalFornecedorButton.addEventListener("click", abrirModalFornecedor);
-
-fecharModalFornecedorButton.addEventListener("click", fecharModalFornecedor);
-
-cancelarNovoFornecedorButton.addEventListener("click", fecharModalFornecedor);
-
-// Fecha clicando fora do modal
-modalFornecedor.addEventListener("click", function (event) {
-  if (event.target === modalFornecedor) {
-    fecharModalFornecedor();
-  }
-});
-
-// Fecha com a tecla ESC
-document.addEventListener("keydown", function (event) {
-  if (
-    event.key === "Escape" &&
-    modalFornecedor.classList.contains("modal-active")
-  ) {
-    fecharModalFornecedor();
-  }
-});
-
-/* =========================
-   MÁSCARA DE CNPJ
-========================= */
-
-novoFornecedorCnpjInput.addEventListener("input", function () {
-  let valor = novoFornecedorCnpjInput.value.replace(/\D/g, "");
-
-  // Limita a 14 números
-  if (valor.length > 14) {
-    valor = valor.substring(0, 14);
-  }
-
-  // Aplica a máscara
-  valor = valor.replace(/^(\d{2})(\d)/, "$1.$2");
-
-  valor = valor.replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
-
-  valor = valor.replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/, "$1.$2.$3/$4");
-
-  valor = valor.replace(
-    /^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/,
-    "$1.$2.$3/$4-$5",
-  );
-
-  novoFornecedorCnpjInput.value = valor;
-});
-
-/* =========================
-   MÁSCARA DE TELEFONE
-========================= */
-
-novoFornecedorTelefoneInput.addEventListener("input", function () {
-  let valor = novoFornecedorTelefoneInput.value.replace(/\D/g, "");
-
-  // Limita a 11 números
-  if (valor.length > 11) {
-    valor = valor.substring(0, 11);
-  }
-
-  if (valor.length <= 10) {
-    // Telefone fixo
-    valor = valor.replace(/^(\d{2})(\d)/, "($1) $2");
-
-    valor = valor.replace(/(\d{4})(\d{1,4})$/, "$1-$2");
-  } else {
-    // Telefone celular
-    valor = valor.replace(/^(\d{2})(\d)/, "($1) $2");
-
-    valor = valor.replace(/(\d{5})(\d{1,4})$/, "$1-$2");
-  }
-
-  novoFornecedorTelefoneInput.value = valor;
-});
-
-/* =========================
-   MÁSCARA DE CEP
-========================= */
-
-novoFornecedorCepInput.addEventListener("input", function () {
-  let valor = novoFornecedorCepInput.value.replace(/\D/g, "");
-
-  // Limita a 8 números
-  if (valor.length > 8) {
-    valor = valor.substring(0, 8);
-  }
-
-  // Aplica a máscara
-  valor = valor.replace(/^(\d{5})(\d)/, "$1-$2");
-
-  novoFornecedorCepInput.value = valor;
-});
-
-/* =========================
-   BUSCA DE CEP - VIACEP
-========================= */
-
-novoFornecedorCepInput.addEventListener("blur", async function () {
-  const cep = novoFornecedorCepInput.value.replace(/\D/g, "");
-
-  // Verifica se possui 8 números
-  if (cep.length !== 8) {
-    return;
-  }
+async function carregarProdutos() {
+  productsContainer.innerHTML =
+    '<p class="loading-message">Carregando produtos...</p>';
 
   try {
-    const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+    const { data, error } = await window.supabaseClient
+      .from("produtos")
+      .select(
+        `
+                id_produto,
+                produto,
+                quantidade,
+                lote,
+                validade,
+                preco,
+                imagem,
+                id_fornecedor,
+                status,
+                fornecedor (
+                    nome
+                )
+            `,
+      )
+      .order("produto");
 
-    const dados = await resposta.json();
+    if (error) throw error;
 
-    // CEP não encontrado
-    if (dados.erro) {
-      alert("CEP não encontrado.");
+    produtos = data || [];
 
-      return;
-    }
-
-    // Preenche endereço e bairro
-    novoFornecedorEnderecoInput.value = dados.logradouro || "";
-
-    novoFornecedorBairroInput.value = dados.bairro || "";
+    renderizarProdutos(produtos);
   } catch (erro) {
-    console.error("Erro ao consultar CEP:", erro);
+    console.error("Erro ao consultar produtos:", erro);
 
-    alert("Não foi possível consultar o CEP. " + "Verifique sua conexão.");
+    productsContainer.innerHTML = `
+            <p class="error-message">
+                Não foi possível carregar os produtos.
+                Verifique a conexão e as permissões do banco.
+            </p>
+        `;
+
+    productsCount.textContent = "Erro ao carregar";
+  }
+}
+
+/* =========================================================
+   EXIBIR PRODUTOS
+========================================================= */
+
+function renderizarProdutos(lista) {
+  productsContainer.innerHTML = "";
+
+  const ativos = lista.filter((item) => item.status !== false).length;
+  const inativos = lista.filter((item) => item.status === false).length;
+
+  productsCount.textContent = `${lista.length} produto(s) | ${ativos} ativo(s) | ${inativos} inativo(s)`;
+
+  if (lista.length === 0) {
+    productsContainer.innerHTML = `
+            <div class="empty-state">
+                <span>📦</span>
+                <h3>Nenhum produto encontrado</h3>
+                <p>Cadastre um produto ou altere sua pesquisa.</p>
+            </div>
+        `;
+
+    return;
+  }
+
+  lista.forEach(function (produto) {
+    const card = document.createElement("article");
+
+    const produtoAtivo = produto.status !== false;
+
+    card.className = produtoAtivo
+      ? "product-card"
+      : "product-card product-inactive";
+
+    const imagem = produto.imagem ? escaparHTML(produto.imagem) : "";
+
+    const nomeFornecedor =
+      produto.fornecedor?.nome || "Fornecedor não identificado";
+
+    card.innerHTML = `
+
+            <div class="product-image">
+
+                ${
+                  imagem
+                    ? `<img src="${imagem}" alt="${escaparHTML(produto.produto)}"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                       <span class="image-placeholder" style="display:none">📦</span>`
+                    : `<span class="image-placeholder">📦</span>`
+                }
+
+                ${
+                  produtoAtivo
+                    ? `<span class="status-badge status-active">ATIVO</span>`
+                    : `<span class="status-badge status-inactive">INATIVO · FORA DE VENDA</span>`
+                }
+
+            </div>
+
+
+            <div class="product-content">
+
+                <h3>${escaparHTML(produto.produto)}</h3>
+
+                <strong class="product-price">
+                    ${formatarMoeda(produto.preco)}
+                </strong>
+
+                <div class="product-details">
+
+                    <p>
+                        <strong>Estoque:</strong>
+                        ${escaparHTML(produto.quantidade)} unidade(s)
+                    </p>
+
+                    <p>
+                        <strong>Lote:</strong>
+                        ${escaparHTML(produto.lote)}
+                    </p>
+
+                    <p>
+                        <strong>Validade:</strong>
+                        ${formatarData(produto.validade)}
+                    </p>
+
+                    <p>
+                        <strong>Fornecedor:</strong>
+                        ${escaparHTML(nomeFornecedor)}
+                    </p>
+
+                </div>
+
+                <div class="product-actions">
+
+                    <button
+                        type="button"
+                        class="edit-button"
+                        data-action="editar"
+                        data-id="${produto.id_produto}"
+                        title="Editar produto"
+                    >
+                        ✏️ Editar
+                    </button>
+
+                    ${
+                      produtoAtivo
+                        ? `
+                            <button
+                                type="button"
+                                class="delete-button"
+                                data-action="excluir"
+                                data-id="${produto.id_produto}"
+                                title="Desativar ou excluir produto"
+                            >
+                                🗑️ Excluir
+                            </button>
+                        `
+                        : `
+                            <button
+                                type="button"
+                                class="reactivate-button"
+                                data-action="reativar"
+                                data-id="${produto.id_produto}"
+                                title="Reativar produto"
+                            >
+                                ↻ Reativar
+                            </button>
+                        `
+                    }
+
+                </div>
+
+            </div>
+
+        `;
+
+    productsContainer.appendChild(card);
+  });
+}
+
+/* =========================================================
+   PESQUISAR PRODUTOS
+========================================================= */
+
+pesquisaProduto.addEventListener("input", function () {
+  const termo = pesquisaProduto.value.trim().toLowerCase();
+
+  const resultado = produtos.filter(function (produto) {
+    return String(produto.produto || "")
+      .toLowerCase()
+      .includes(termo);
+  });
+
+  renderizarProdutos(resultado);
+});
+
+/* =========================================================
+   ABRIR MODAL DE CADASTRO
+========================================================= */
+
+function abrirCadastroProduto() {
+  produtoForm.reset();
+
+  idProdutoInput.value = "";
+  idFornecedorInput.value = "";
+
+  modalProdutoTitulo.textContent = "Cadastrar produto";
+  salvarProdutoButton.textContent = "Cadastrar produto";
+
+  fornecedorStatus.textContent =
+    fornecedores.length + " fornecedor(es) disponível(is).";
+
+  abrirModal(produtoModal);
+
+  produtoInput.focus();
+}
+
+novoProdutoButton.addEventListener("click", abrirCadastroProduto);
+
+/* =========================================================
+   ABRIR MODAL DE EDIÇÃO
+========================================================= */
+
+function editarProduto(id) {
+  const produto = produtos.find(function (item) {
+    return String(item.id_produto) === String(id);
+  });
+
+  if (!produto) {
+    alert("Produto não encontrado.");
+    return;
+  }
+
+  produtoForm.reset();
+
+  idProdutoInput.value = produto.id_produto;
+
+  produtoInput.value = produto.produto || "";
+  quantidadeInput.value = produto.quantidade ?? 0;
+  loteInput.value = produto.lote ?? 0;
+  validadeInput.value = produto.validade || "";
+  precoInput.value = produto.preco ?? 0;
+  imagemInput.value = produto.imagem || "";
+
+  const fornecedor = fornecedores.find(function (item) {
+    return String(item.id_fornecedor) === String(produto.id_fornecedor);
+  });
+
+  if (fornecedor) {
+    fornecedorInput.value = fornecedor.nome + " - CNPJ: " + fornecedor.cnpj;
+
+    idFornecedorInput.value = fornecedor.id_fornecedor;
+
+    fornecedorStatus.textContent = "Fornecedor selecionado: " + fornecedor.nome;
+  } else {
+    fornecedorInput.value = "";
+    idFornecedorInput.value = "";
+
+    fornecedorStatus.textContent = "Selecione um fornecedor.";
+  }
+
+  modalProdutoTitulo.textContent = "Editar produto";
+  salvarProdutoButton.textContent = "Salvar alterações";
+
+  abrirModal(produtoModal);
+}
+
+/* =========================================================
+   EVENTOS DOS BOTÕES DOS CARDS
+========================================================= */
+
+productsContainer.addEventListener("click", function (event) {
+  const botao = event.target.closest("button[data-action]");
+
+  if (!botao) return;
+
+  const id = botao.dataset.id;
+
+  if (botao.dataset.action === "editar") {
+    editarProduto(id);
+  }
+
+  if (botao.dataset.action === "excluir") {
+    prepararExclusao(id);
+  }
+
+  if (botao.dataset.action === "reativar") {
+    reativarProduto(id);
   }
 });
 
-/* =========================
-   CADASTRAR NOVO FORNECEDOR
-========================= */
-
-novoFornecedorForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  /* =========================
-           CAPTURA DOS DADOS
-        ========================= */
-
-  const nome = novoFornecedorNomeInput.value.trim();
-
-  const cnpj = novoFornecedorCnpjInput.value.replace(/\D/g, "");
-
-  const email = novoFornecedorEmailInput.value.trim();
-
-  const telefone = novoFornecedorTelefoneInput.value.replace(/\D/g, "");
-
-  const cep = novoFornecedorCepInput.value.replace(/\D/g, "");
-
-  const endereco = novoFornecedorEnderecoInput.value.trim();
-
-  const bairro = novoFornecedorBairroInput.value.trim();
-
-  const numero = novoFornecedorNumeroInput.value.trim();
-
-  /* =========================
-           VALIDAÇÕES
-        ========================= */
-
-  if (!nome) {
-    alert("Informe o nome do fornecedor.");
-
-    novoFornecedorNomeInput.focus();
-
-    return;
-  }
-
-  if (cnpj.length !== 14) {
-    alert("Informe um CNPJ com 14 números.");
-
-    novoFornecedorCnpjInput.focus();
-
-    return;
-  }
-
-  if (telefone.length < 10 || telefone.length > 11) {
-    alert("Informe um telefone válido.");
-
-    novoFornecedorTelefoneInput.focus();
-
-    return;
-  }
-
-  if (cep.length !== 8) {
-    alert("Informe um CEP válido.");
-
-    novoFornecedorCepInput.focus();
-
-    return;
-  }
-
-  if (!email || !endereco || !bairro || !numero) {
-    alert("Preencha todos os campos obrigatórios.");
-
-    return;
-  }
-
-  /* =========================
-           CONEXÃO COM SUPABASE
-        ========================= */
-
-  try {
-    if (!window.supabaseClient) {
-      alert("Erro na conexão com o banco de dados.");
-
-      console.error("supabaseClient não encontrado.");
-
-      return;
-    }
-
-    /* =========================
-               DESABILITA BOTÃO
-            ========================= */
-
-    salvarNovoFornecedorButton.disabled = true;
-
-    salvarNovoFornecedorButton.textContent = "Salvando...";
-
-    /* =========================
-               VERIFICA CNPJ DUPLICADO
-            ========================= */
-
-    const { data: fornecedorExistente, error: erroBusca } =
-      await window.supabaseClient
-        .from("fornecedor")
-        .select("id_fornecedor, nome, cnpj")
-        .eq("cnpj", cnpj)
-        .maybeSingle();
-
-    if (erroBusca) {
-      console.error("Erro ao verificar CNPJ:", erroBusca);
-
-      alert("Não foi possível verificar se o fornecedor já existe.");
-
-      return;
-    }
-
-    /* =========================
-               CNPJ JÁ CADASTRADO
-            ========================= */
-
-    if (fornecedorExistente) {
-      alert(
-        "Já existe um fornecedor cadastrado com esse CNPJ.\n\n" +
-          "O fornecedor existente será selecionado.",
-      );
-
-      // Atualiza a lista
-      await carregarFornecedores();
-
-      // Seleciona o fornecedor existente
-      fornecedorInput.value = criarNomeCompletoFornecedor(fornecedorExistente);
-
-      idFornecedorInput.value = fornecedorExistente.id_fornecedor;
-
-      fornecedorStatus.textContent =
-        "Fornecedor selecionado: " + fornecedorExistente.nome;
-
-      // Fecha o modal
-      fecharModalFornecedor();
-
-      // Limpa o formulário do modal
-      novoFornecedorForm.reset();
-
-      return;
-    }
-
-    /* =========================
-               INSERT NA TABELA FORNECEDOR
-            ========================= */
-
-    const { data: novoFornecedor, error } = await window.supabaseClient
-      .from("fornecedor")
-      .insert([
-        {
-          nome: nome,
-          cnpj: cnpj,
-          email: email,
-          fone: telefone,
-          cep: cep,
-          endereco: endereco,
-          bairro: bairro,
-          numero: numero,
-        },
-      ])
-      .select("id_fornecedor, nome, cnpj")
-      .single();
-
-    /* =========================
-               TRATAMENTO DE ERRO
-            ========================= */
-
-    if (error) {
-      console.error("Erro ao cadastrar fornecedor:", error);
-
-      alert(
-        "Não foi possível cadastrar o fornecedor.\n\n" +
-          "Erro: " +
-          error.message,
-      );
-
-      return;
-    }
-
-    /* =========================
-               ATUALIZA LISTA
-            ========================= */
-
-    await carregarFornecedores();
-
-    /* =========================
-               SELECIONA NOVO FORNECEDOR
-            ========================= */
-
-    fornecedorInput.value = criarNomeCompletoFornecedor(novoFornecedor);
-
-    idFornecedorInput.value = novoFornecedor.id_fornecedor;
-
-    fornecedorStatus.textContent =
-      "Novo fornecedor selecionado: " + novoFornecedor.nome;
-
-    /* =========================
-               FINALIZA
-            ========================= */
-
-    alert(
-      "Fornecedor cadastrado com sucesso!\n\n" +
-        "Ele já foi selecionado para o produto.",
-    );
-
-    // Fecha o modal
-    fecharModalFornecedor();
-
-    // Limpa o formulário do modal
-    novoFornecedorForm.reset();
-  } catch (erro) {
-    console.error("Erro inesperado ao cadastrar fornecedor:", erro);
-
-    alert("Ocorreu um erro inesperado ao cadastrar o fornecedor.");
-  } finally {
-    // Reativa o botão
-    salvarNovoFornecedorButton.disabled = false;
-
-    salvarNovoFornecedorButton.textContent = "Salvar fornecedor";
-  }
-});
-
-/* =========================
-   CADASTRO DO PRODUTO
-========================= */
+/* =========================================================
+   CADASTRAR OU ATUALIZAR PRODUTO
+========================================================= */
 
 produtoForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
-  /* =========================
-           CAPTURA DOS DADOS
-        ========================= */
+  const id = idProdutoInput.value;
 
   const produto = produtoInput.value.trim();
-
   const quantidade = Number(quantidadeInput.value);
-
   const lote = Number(loteInput.value);
-
   const validade = validadeInput.value;
-
+  const preco = Number(precoInput.value);
+  const imagem = imagemInput.value.trim();
   const idFornecedor = idFornecedorInput.value;
 
-  const preco = Number(precoInput.value);
-
-  const imagem = imagemInput.value.trim();
-
-  /* =========================
-           VALIDAÇÃO DO PRODUTO
-        ========================= */
+  /* VALIDAÇÕES */
 
   if (!produto) {
     alert("Informe o nome do produto.");
-
     produtoInput.focus();
-
     return;
   }
-
-  /* =========================
-           VALIDAÇÃO DA QUANTIDADE
-        ========================= */
 
   if (
     quantidadeInput.value === "" ||
     !Number.isInteger(quantidade) ||
     quantidade < 0
   ) {
-    alert(
-      "Informe uma quantidade válida. " +
-        "Ela deve ser um número inteiro maior ou igual a zero.",
-    );
-
+    alert("Informe uma quantidade inteira válida.");
     quantidadeInput.focus();
-
     return;
   }
-
-  /* =========================
-           VALIDAÇÃO DO LOTE
-        ========================= */
 
   if (loteInput.value === "" || !Number.isInteger(lote) || lote < 0) {
-    alert("Informe um número de lote válido.");
-
+    alert("Informe um lote válido.");
     loteInput.focus();
-
     return;
   }
-
-  /* =========================
-           VALIDAÇÃO DA VALIDADE
-        ========================= */
 
   if (!validade) {
-    alert("Informe a data de validade.");
-
+    alert("Informe a validade do produto.");
     validadeInput.focus();
-
     return;
   }
-
-  /* =========================
-           VALIDAÇÃO DO FORNECEDOR
-        ========================= */
 
   if (!idFornecedor) {
-    alert(
-      "Selecione um fornecedor cadastrado ou " + "cadastre um novo fornecedor.",
-    );
-
+    alert("Selecione um fornecedor cadastrado.");
     fornecedorInput.focus();
-
     return;
   }
 
-  /* =========================
-           VALIDAÇÃO DO PREÇO
-        ========================= */
-
-  if (precoInput.value === "" || isNaN(preco) || preco < 0) {
+  if (precoInput.value === "" || !Number.isFinite(preco) || preco < 0) {
     alert("Informe um preço válido.");
-
     precoInput.focus();
-
     return;
   }
 
-  /* =========================
-           CONEXÃO COM SUPABASE
-        ========================= */
+  const dadosProduto = {
+    produto,
+    quantidade,
+    lote,
+    validade,
+    preco,
+    imagem: imagem || null,
+    id_fornecedor: idFornecedor,
+  };
+
+  salvarProdutoButton.disabled = true;
+  salvarProdutoButton.textContent = "Salvando...";
 
   try {
-    if (!window.supabaseClient) {
-      alert("Erro na conexão com o banco de dados.");
+    let resultado;
 
-      console.error("supabaseClient não encontrado.");
+    if (id) {
+      /* UPDATE: preserva o status atual */
 
-      return;
+      resultado = await window.supabaseClient
+        .from("produtos")
+        .update(dadosProduto)
+        .eq("id_produto", id);
+    } else {
+      /* INSERT: novos produtos começam ativos */
+
+      dadosProduto.status = true;
+
+      resultado = await window.supabaseClient
+        .from("produtos")
+        .insert([dadosProduto]);
     }
 
-    /* =========================
-               DESABILITA BOTÃO
-            ========================= */
-
-    const botaoCadastrar = produtoForm.querySelector('button[type="submit"]');
-
-    if (botaoCadastrar) {
-      botaoCadastrar.disabled = true;
-
-      botaoCadastrar.textContent = "Cadastrando...";
+    if (resultado.error) {
+      throw resultado.error;
     }
 
-    /* =========================
-               INSERT NA TABELA PRODUTOS
-            ========================= */
+    fecharModal(produtoModal);
 
-    const { error } = await window.supabaseClient.from("produtos").insert([
-      {
-        produto: produto,
-        quantidade: quantidade,
-        lote: lote,
-        validade: validade,
-        id_fornecedor: idFornecedor,
-        imagem: imagem || null,
-        preco: preco,
-      },
-    ]);
+    await carregarProdutos();
 
-    /* =========================
-               TRATAMENTO DE ERRO
-            ========================= */
-
-    if (error) {
-      console.error("Erro ao cadastrar produto:", error);
-
-      alert(
-        "Não foi possível cadastrar o produto.\n\n" + "Erro: " + error.message,
-      );
-
-      return;
-    }
-
-    /* =========================
-               CADASTRO REALIZADO
-            ========================= */
-
-    alert("Produto cadastrado com sucesso!");
-
-    // Limpa o formulário
-    produtoForm.reset();
-
-    // Limpa o fornecedor selecionado
-    idFornecedorInput.value = "";
-
-    // Atualiza status
-    fornecedorStatus.textContent =
-      fornecedores.length + " fornecedor(es) disponível(is).";
-
-    // Retorna para o sistema
-    window.location.href = "admin.html";
+    alert(
+      id
+        ? "Produto atualizado com sucesso!"
+        : "Produto cadastrado com sucesso!",
+    );
   } catch (erro) {
-    console.error("Erro inesperado:", erro);
+    console.error("Erro ao salvar produto:", erro);
 
-    alert("Ocorreu um erro inesperado durante o cadastro.");
+    alert("Não foi possível salvar o produto.\n\n" + erro.message);
   } finally {
-    const botaoCadastrar = produtoForm.querySelector('button[type="submit"]');
+    salvarProdutoButton.disabled = false;
 
-    if (botaoCadastrar) {
-      botaoCadastrar.disabled = false;
-
-      botaoCadastrar.textContent = "Cadastrar produto";
-    }
+    salvarProdutoButton.textContent = idProdutoInput.value
+      ? "Salvar alterações"
+      : "Cadastrar produto";
   }
 });
 
-/* =========================
-   INICIALIZAÇÃO
-========================= */
+/* =========================================================
+   PREPARAR EXCLUSÃO
+========================================================= */
 
-carregarFornecedores();
+function prepararExclusao(id) {
+  const produto = produtos.find(function (item) {
+    return String(item.id_produto) === String(id);
+  });
+
+  if (!produto) {
+    alert("Produto não encontrado.");
+    return;
+  }
+
+  produtoParaExcluir = produto.id_produto;
+
+  deleteMessage.textContent =
+    `Deseja realmente excluir "${produto.produto}"? ` +
+    `Se já houver vendas registradas, ele será desativado e continuará no histórico.`;
+
+  abrirModal(deleteModal);
+}
+
+/* =========================================================
+   EXCLUIR OU DESATIVAR PRODUTO
+========================================================= */
+
+confirmarExclusao.addEventListener("click", async function () {
+  if (!produtoParaExcluir) return;
+
+  const id = produtoParaExcluir;
+
+  confirmarExclusao.disabled = true;
+  confirmarExclusao.textContent = "Verificando...";
+
+  try {
+    /*
+           Verifica se existe alguma venda associada
+           ao produto na tabela vendas.
+        */
+
+    const { data: vendasEncontradas, error: erroVendas } =
+      await window.supabaseClient
+        .from("vendas")
+        .select("id_vendas")
+        .eq("id_produto", id)
+        .limit(1);
+
+    if (erroVendas) {
+      throw erroVendas;
+    }
+
+    const possuiVendas = vendasEncontradas && vendasEncontradas.length > 0;
+
+    if (possuiVendas) {
+      /* =====================================
+               PRODUTO COM VENDA: STATUS FALSE
+            ===================================== */
+
+      confirmarExclusao.textContent = "Desativando...";
+
+      const { error } = await window.supabaseClient
+        .from("produtos")
+        .update({ status: false })
+        .eq("id_produto", id);
+
+      if (error) {
+        throw error;
+      }
+
+      alert(
+        "Este produto já possui vendas registradas.\n\n" +
+          "Por isso, ele não foi excluído do banco.\n" +
+          "Seu status foi alterado para INATIVO.",
+      );
+    } else {
+      /* =====================================
+               PRODUTO SEM VENDA: DELETE DEFINITIVO
+            ===================================== */
+
+      confirmarExclusao.textContent = "Excluindo...";
+
+      const { error } = await window.supabaseClient
+        .from("produtos")
+        .delete()
+        .eq("id_produto", id);
+
+      if (error) {
+        throw error;
+      }
+
+      alert("Produto excluído definitivamente com sucesso!");
+    }
+
+    fecharModal(deleteModal);
+
+    produtoParaExcluir = null;
+
+    await carregarProdutos();
+  } catch (erro) {
+    console.error("Erro ao excluir/desativar produto:", erro);
+
+    alert("Não foi possível concluir a operação.\n\n" + erro.message);
+  } finally {
+    confirmarExclusao.disabled = false;
+    confirmarExclusao.textContent = "Excluir produto";
+  }
+});
+
+/* =========================================================
+   REATIVAR PRODUTO
+========================================================= */
+
+async function reativarProduto(id) {
+  const produto = produtos.find(function (item) {
+    return String(item.id_produto) === String(id);
+  });
+
+  if (!produto) {
+    alert("Produto não encontrado.");
+    return;
+  }
+
+  const confirmar = confirm(
+    `Deseja reativar o produto "${produto.produto}"?\n\n` +
+      "Ele voltará a aparecer na loja para os clientes.",
+  );
+
+  if (!confirmar) return;
+
+  try {
+    const { error } = await window.supabaseClient
+      .from("produtos")
+      .update({ status: true })
+      .eq("id_produto", id);
+
+    if (error) {
+      throw error;
+    }
+
+    await carregarProdutos();
+
+    alert("Produto reativado com sucesso!");
+  } catch (erro) {
+    console.error("Erro ao reativar produto:", erro);
+
+    alert("Não foi possível reativar o produto.\n\n" + erro.message);
+  }
+}
+
+/* =========================================================
+   FECHAR MODAIS
+========================================================= */
+
+fecharProdutoModal.addEventListener("click", function () {
+  fecharModal(produtoModal);
+});
+
+cancelarProdutoModal.addEventListener("click", function () {
+  fecharModal(produtoModal);
+});
+
+cancelarExclusao.addEventListener("click", function () {
+  produtoParaExcluir = null;
+
+  fecharModal(deleteModal);
+});
+
+[produtoModal, deleteModal].forEach(function (modal) {
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) {
+      fecharModal(modal);
+    }
+  });
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    fecharModal(produtoModal);
+    fecharModal(deleteModal);
+  }
+});
+
+/* =========================================================
+   INICIALIZAÇÃO
+========================================================= */
+
+async function iniciarPaginaProdutos() {
+  if (!verificarAdministrador()) return;
+
+  if (!window.supabaseClient) {
+    alert("Não foi possível conectar ao banco de dados.");
+    return;
+  }
+
+  await carregarFornecedores();
+
+  await carregarProdutos();
+}
+
+iniciarPaginaProdutos();

@@ -2,336 +2,174 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estoque Fácil - Gerenciar Produtos</title>
 
-    <title>Estoque Fácil - Cadastro de Produto</title>
-
-    <link rel="stylesheet" href="./assets/css/cadastro.css" />
-
-    <!-- Estilos específicos da página de produtos -->
     <link rel="stylesheet" href="./assets/css/produto.css" />
   </head>
 
   <body>
-    <div class="cadastro-container">
-      <!-- PAINEL LATERAL -->
-      <aside class="side-panel">
-        <div class="side-content">
-          <div class="inventory-icon">📦</div>
-
-          <h2>Cadastre seus produtos e mantenha seu estoque organizado.</h2>
-
-          <div class="decorative-line"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">📦</span>
+        <div>
+          <h1>Estoque Fácil</h1>
+          <p>Gerenciamento de produtos</p>
         </div>
-      </aside>
+      </div>
 
-      <!-- CONTEÚDO PRINCIPAL -->
-      <main class="main-content">
-        <div class="cadastro-card">
-          <!-- CABEÇALHO -->
-          <header class="cadastro-header">
-            <div class="logo">📦</div>
+      <a href="admin.html" class="back-button">← Painel administrativo</a>
+    </header>
 
-            <h1>Estoque Fácil</h1>
-
-            <p>Controle de estoque simples e eficiente</p>
-          </header>
-
-          <!-- FORMULÁRIO DE PRODUTO -->
-          <section class="cadastro-section">
-            <h2>Cadastrar produto</h2>
-
-            <p class="subtitle">
-              Preencha os dados abaixo para cadastrar um produto.
-            </p>
-
-            <form id="produtoForm">
-              <div class="form-grid">
-                <!-- PRODUTO -->
-                <div class="form-group">
-                  <label for="produto"> Nome do produto </label>
-
-                  <input
-                    type="text"
-                    id="produto"
-                    name="produto"
-                    placeholder="Nome do produto"
-                    required
-                  />
-                </div>
-
-                <!-- QUANTIDADE -->
-                <div class="form-group">
-                  <label for="quantidade"> Quantidade </label>
-
-                  <input
-                    type="number"
-                    id="quantidade"
-                    name="quantidade"
-                    min="0"
-                    step="1"
-                    placeholder="Quantidade em estoque"
-                    required
-                  />
-                </div>
-
-                <!-- LOTE -->
-                <div class="form-group">
-                  <label for="lote"> Lote </label>
-
-                  <input
-                    type="number"
-                    id="lote"
-                    name="lote"
-                    min="0"
-                    step="1"
-                    placeholder="Número do lote"
-                    required
-                  />
-                </div>
-
-                <!-- VALIDADE -->
-                <div class="form-group">
-                  <label for="validade"> Validade </label>
-
-                  <input type="date" id="validade" name="validade" required />
-                </div>
-
-                <!-- FORNECEDOR -->
-                <div class="form-group fornecedor-group">
-                  <label for="fornecedor"> Fornecedor </label>
-
-                  <input
-                    type="text"
-                    id="fornecedor"
-                    name="fornecedor"
-                    list="listaFornecedores"
-                    placeholder="Digite ou escolha um fornecedor"
-                    autocomplete="off"
-                    required
-                  />
-
-                  <datalist id="listaFornecedores"> </datalist>
-
-                  <input
-                    type="hidden"
-                    id="id_fornecedor"
-                    name="id_fornecedor"
-                  />
-
-                  <small id="fornecedorStatus">
-                    Carregando fornecedores...
-                  </small>
-
-                  <button
-                    type="button"
-                    id="abrirModalFornecedor"
-                    class="novo-fornecedor-button"
-                  >
-                    + Cadastrar novo fornecedor
-                  </button>
-                </div>
-
-                <!-- PREÇO -->
-                <div class="form-group">
-                  <label for="preco"> Preço </label>
-
-                  <input
-                    type="number"
-                    id="preco"
-                    name="preco"
-                    min="0"
-                    step="0.01"
-                    placeholder="0.00"
-                    required
-                  />
-                </div>
-
-                <!-- IMAGEM -->
-                <div class="form-group">
-                  <label for="imagem"> Imagem do produto </label>
-
-                  <input
-                    type="url"
-                    id="imagem"
-                    name="imagem"
-                    placeholder="https://..."
-                  />
-                </div>
-              </div>
-
-              <!-- BOTÃO CADASTRAR -->
-              <button type="submit" class="cadastro-button">
-                Cadastrar produto
-              </button>
-
-              <!-- VOLTAR -->
-              <a href="admin.html" class="login-link">
-                Voltar para o sistema
-              </a>
-            </form>
-          </section>
+    <main class="container">
+      <section class="page-heading">
+        <div>
+          <span class="eyebrow">PAINEL ADMINISTRATIVO</span>
+          <h2>Produtos</h2>
+          <p>Consulte, cadastre, edite ou exclua produtos do estoque.</p>
         </div>
-      </main>
-    </div>
 
-    <!-- =========================
-         MODAL DE FORNECEDOR
-    ========================= -->
+        <button id="novoProdutoButton" class="primary-button">
+          + Novo produto
+        </button>
+      </section>
 
-    <div id="modalFornecedor" class="modal-overlay" aria-hidden="true">
-      <div
-        class="modal-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modalFornecedorTitulo"
-      >
+      <section class="toolbar">
+        <div class="search-box">
+          <span>🔎</span>
+          <input
+            type="search"
+            id="pesquisaProduto"
+            placeholder="Pesquisar produto pelo nome..."
+          />
+        </div>
+
+        <span id="productsCount">Carregando produtos...</span>
+      </section>
+
+      <section id="productsContainer" class="products-grid">
+        <p class="loading-message">Carregando produtos...</p>
+      </section>
+    </main>
+
+    <!-- MODAL CADASTRAR / EDITAR PRODUTO -->
+
+    <div id="produtoModal" class="modal-overlay" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true">
         <div class="modal-header">
           <div>
-            <h2 id="modalFornecedorTitulo">Novo fornecedor</h2>
-
-            <p>Cadastre o fornecedor sem sair da página de produtos.</p>
+            <h2 id="modalProdutoTitulo">Cadastrar produto</h2>
+            <p>Preencha as informações do produto.</p>
           </div>
 
-          <button
-            type="button"
-            id="fecharModalFornecedor"
-            class="modal-close-button"
-            aria-label="Fechar"
-          >
+          <button type="button" id="fecharProdutoModal" class="close-button">
             ×
           </button>
         </div>
 
-        <!-- FORMULÁRIO DO NOVO FORNECEDOR -->
-        <form id="novoFornecedorForm">
-          <div class="modal-form-grid">
-            <!-- NOME -->
-            <div class="form-group">
-              <label for="novoFornecedorNome"> Nome / Razão social </label>
+        <form id="produtoForm">
+          <input type="hidden" id="id_produto" />
 
-              <input type="text" id="novoFornecedorNome" name="nome" required />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="produto">Nome do produto</label>
+              <input type="text" id="produto" required />
             </div>
 
-            <!-- CNPJ -->
             <div class="form-group">
-              <label for="novoFornecedorCnpj"> CNPJ </label>
+              <label for="quantidade">Quantidade</label>
+              <input type="number" id="quantidade" min="0" step="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lote">Lote</label>
+              <input type="number" id="lote" min="0" step="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="validade">Validade</label>
+              <input type="date" id="validade" required />
+            </div>
+
+            <div class="form-group">
+              <label for="preco">Preço (R$)</label>
+              <input type="number" id="preco" min="0" step="0.01" required />
+            </div>
+
+            <div class="form-group">
+              <label for="imagem">URL da imagem</label>
+              <input type="url" id="imagem" placeholder="https://..." />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="fornecedor">Fornecedor</label>
 
               <input
                 type="text"
-                id="novoFornecedorCnpj"
-                name="cnpj"
-                maxlength="18"
-                placeholder="00.000.000/0000-00"
+                id="fornecedor"
+                list="listaFornecedores"
+                placeholder="Digite ou selecione um fornecedor"
+                autocomplete="off"
                 required
               />
-            </div>
 
-            <!-- EMAIL -->
-            <div class="form-group">
-              <label for="novoFornecedorEmail"> E-mail </label>
+              <datalist id="listaFornecedores"></datalist>
 
-              <input
-                type="email"
-                id="novoFornecedorEmail"
-                name="email"
-                required
-              />
-            </div>
+              <input type="hidden" id="id_fornecedor" />
 
-            <!-- TELEFONE -->
-            <div class="form-group">
-              <label for="novoFornecedorTelefone"> Telefone </label>
-
-              <input
-                type="tel"
-                id="novoFornecedorTelefone"
-                name="telefone"
-                maxlength="15"
-                placeholder="(00) 00000-0000"
-                required
-              />
-            </div>
-
-            <!-- CEP -->
-            <div class="form-group">
-              <label for="novoFornecedorCep"> CEP </label>
-
-              <input
-                type="text"
-                id="novoFornecedorCep"
-                name="cep"
-                maxlength="9"
-                placeholder="00000-000"
-                required
-              />
-            </div>
-
-            <!-- ENDEREÇO -->
-            <div class="form-group">
-              <label for="novoFornecedorEndereco"> Endereço </label>
-
-              <input
-                type="text"
-                id="novoFornecedorEndereco"
-                name="endereco"
-                required
-              />
-            </div>
-
-            <!-- BAIRRO -->
-            <div class="form-group">
-              <label for="novoFornecedorBairro"> Bairro </label>
-
-              <input
-                type="text"
-                id="novoFornecedorBairro"
-                name="bairro"
-                required
-              />
-            </div>
-
-            <!-- NÚMERO -->
-            <div class="form-group">
-              <label for="novoFornecedorNumero"> Número </label>
-
-              <input
-                type="text"
-                id="novoFornecedorNumero"
-                name="numero"
-                required
-              />
+              <small id="fornecedorStatus"></small>
             </div>
           </div>
 
-          <!-- BOTÕES DO MODAL -->
           <div class="modal-actions">
             <button
               type="button"
-              id="cancelarNovoFornecedor"
-              class="modal-cancel-button"
+              id="cancelarProdutoModal"
+              class="secondary-button"
             >
               Cancelar
             </button>
 
             <button
               type="submit"
-              id="salvarNovoFornecedor"
-              class="modal-save-button"
+              id="salvarProdutoButton"
+              class="primary-button"
             >
-              Salvar fornecedor
+              Salvar produto
             </button>
           </div>
         </form>
       </div>
     </div>
 
+    <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO -->
+
+    <div id="deleteModal" class="modal-overlay" aria-hidden="true">
+      <div class="modal-card delete-card">
+        <div class="delete-icon">🗑️</div>
+
+        <h2>Excluir produto?</h2>
+
+        <p id="deleteMessage">
+          Tem certeza de que deseja excluir este produto?
+        </p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelarExclusao" class="secondary-button">
+            Cancelar
+          </button>
+
+          <button type="button" id="confirmarExclusao" class="danger-button">
+            Excluir produto
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- SUPABASE -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
     <script src="./assets/js/conectar.js"></script>
-
     <script src="./assets/js/produto.js"></script>
   </body>
 </html>
