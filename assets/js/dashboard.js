@@ -30,25 +30,15 @@
 ========================================================= */
 
 const productsContainer = document.getElementById("productsContainer");
-
 const productsCount = document.getElementById("productsCount");
-
 const cartContainer = document.getElementById("cartContainer");
-
 const cartItemsCount = document.getElementById("cartItemsCount");
-
 const cartSubtotal = document.getElementById("cartSubtotal");
-
 const cartTotal = document.getElementById("cartTotal");
-
 const checkoutButton = document.getElementById("checkoutButton");
-
 const loginButton = document.getElementById("loginButton");
-
 const adminButton = document.getElementById("adminButton");
-
 const logoutButton = document.getElementById("logoutButton");
-
 const userInfo = document.getElementById("userInfo");
 
 /* =========================================================
@@ -56,9 +46,7 @@ const userInfo = document.getElementById("userInfo");
 ========================================================= */
 
 let produtos = [];
-
 let carrinho = [];
-
 let finalizandoCompra = false;
 
 /* =========================================================
@@ -103,7 +91,6 @@ function modalConfirmacaoCompra() {
     modalTitle.textContent = "Confirmar compra";
 
     let totalCompra = 0;
-
     let listaProdutos = "";
 
     carrinho.forEach(function (item) {
@@ -112,51 +99,51 @@ function modalConfirmacaoCompra() {
       totalCompra += subtotal;
 
       listaProdutos += `
-                <div class="modal-product-row">
-                    <span>
-                        ${escaparHTML(item.quantidade)}x
-                        ${escaparHTML(item.produto)}
-                    </span>
+        <div class="modal-product-row">
+          <span>
+            ${escaparHTML(item.quantidade)}x
+            ${escaparHTML(item.produto)}
+          </span>
 
-                    <strong>
-                        ${formatarMoeda(subtotal)}
-                    </strong>
-                </div>
-            `;
+          <strong>
+            ${formatarMoeda(subtotal)}
+          </strong>
+        </div>
+      `;
     });
 
     modalContent.innerHTML = `
-            <p class="modal-description">
-                Confira os produtos e o valor total antes de confirmar.
-            </p>
+      <p class="modal-description">
+        Confira os produtos e o valor total antes de confirmar.
+      </p>
 
-            <div class="modal-products-list">
-                ${listaProdutos}
-            </div>
+      <div class="modal-products-list">
+        ${listaProdutos}
+      </div>
 
-            <div class="modal-total-row">
-                <span>Total da compra</span>
-                <strong>${formatarMoeda(totalCompra)}</strong>
-            </div>
-        `;
+      <div class="modal-total-row">
+        <span>Total da compra</span>
+        <strong>${formatarMoeda(totalCompra)}</strong>
+      </div>
+    `;
 
     modalActions.innerHTML = `
-            <button
-                type="button"
-                class="modal-button modal-button-secondary"
-                id="cancelPurchaseButton"
-            >
-                Cancelar
-            </button>
+      <button
+        type="button"
+        class="modal-button modal-button-secondary"
+        id="cancelPurchaseButton"
+      >
+        Cancelar
+      </button>
 
-            <button
-                type="button"
-                class="modal-button modal-button-primary"
-                id="confirmPurchaseButton"
-            >
-                Confirmar compra
-            </button>
-        `;
+      <button
+        type="button"
+        class="modal-button modal-button-primary"
+        id="confirmPurchaseButton"
+      >
+        Confirmar compra
+      </button>
+    `;
 
     abrirModal();
 
@@ -183,32 +170,32 @@ function mostrarModalSucesso(totalCompra) {
   modalTitle.textContent = "Compra realizada!";
 
   modalContent.innerHTML = `
-        <p class="modal-description">
-            Sua compra foi registrada com sucesso.
-        </p>
+    <p class="modal-description">
+      Sua compra foi registrada com sucesso.
+    </p>
 
-        <div class="modal-success-total">
-            <span>Valor total da compra</span>
+    <div class="modal-success-total">
+      <span>Valor total da compra</span>
 
-            <strong>
-                ${formatarMoeda(totalCompra)}
-            </strong>
-        </div>
+      <strong>
+        ${formatarMoeda(totalCompra)}
+      </strong>
+    </div>
 
-        <p class="modal-thanks">
-            Obrigado pela preferência!
-        </p>
-    `;
+    <p class="modal-thanks">
+      Obrigado pela preferência!
+    </p>
+  `;
 
   modalActions.innerHTML = `
-        <button
-            type="button"
-            class="modal-button modal-button-primary"
-            id="successCloseButton"
-        >
-            Fechar
-        </button>
-    `;
+    <button
+      type="button"
+      class="modal-button modal-button-primary"
+      id="successCloseButton"
+    >
+      Fechar
+    </button>
+  `;
 
   abrirModal();
 
@@ -228,20 +215,20 @@ function mostrarModalErro(titulo, mensagem) {
   modalTitle.textContent = titulo;
 
   modalContent.innerHTML = `
-        <p class="modal-description">
-            ${escaparHTML(mensagem).replace(/\n/g, "<br>")}
-        </p>
-    `;
+    <p class="modal-description">
+      ${escaparHTML(mensagem).replace(/\n/g, "<br>")}
+    </p>
+  `;
 
   modalActions.innerHTML = `
-        <button
-            type="button"
-            class="modal-button modal-button-primary"
-            id="errorCloseButton"
-        >
-            Entendi
-        </button>
-    `;
+    <button
+      type="button"
+      class="modal-button modal-button-primary"
+      id="errorCloseButton"
+    >
+      Entendi
+    </button>
+  `;
 
   abrirModal();
 
@@ -325,7 +312,6 @@ function obterUsuarioLogado() {
     return JSON.parse(usuarioSalvo);
   } catch (erro) {
     console.error("Erro ao recuperar usuário:", erro);
-
     return null;
   }
 }
@@ -403,7 +389,6 @@ adminButton.addEventListener("click", function () {
 
   if (!ehAdministrador) {
     alert("Você não possui permissão para acessar o painel administrativo.");
-
     return;
   }
 
@@ -445,6 +430,7 @@ async function carregarProdutos() {
       .select("id_produto, produto, quantidade, preco, imagem, status")
       .eq("status", true)
       .order("produto");
+
     if (error) {
       throw error;
     }
@@ -456,18 +442,13 @@ async function carregarProdutos() {
     console.error("Erro ao carregar produtos:", erro);
 
     productsContainer.innerHTML = `
-
-            <div class="error-message">
-
-                <h3>Não foi possível carregar os produtos.</h3>
-
-                <p>
-                    Verifique sua conexão e tente novamente.
-                </p>
-
-            </div>
-
-        `;
+      <div class="error-message">
+        <h3>Não foi possível carregar os produtos.</h3>
+        <p>
+          Verifique sua conexão e tente novamente.
+        </p>
+      </div>
+    `;
 
     productsCount.textContent = "Erro ao carregar produtos.";
   }
@@ -488,20 +469,14 @@ function renderizarProdutos() {
 
   if (produtos.length === 0) {
     productsContainer.innerHTML = `
-
-            <div class="empty-products">
-
-                <div>📦</div>
-
-                <h3>Nenhum produto cadastrado</h3>
-
-                <p>
-                    Os produtos aparecerão aqui quando forem cadastrados.
-                </p>
-
-            </div>
-
-        `;
+      <div class="empty-products">
+        <div>📦</div>
+        <h3>Nenhum produto cadastrado</h3>
+        <p>
+          Os produtos aparecerão aqui quando forem cadastrados.
+        </p>
+      </div>
+    `;
 
     return;
   }
@@ -521,110 +496,84 @@ function renderizarProdutos() {
     const semEstoque = estoque <= 0;
 
     card.innerHTML = `
+      <div class="product-image-container">
+        ${
+          imagem
+            ? `
+              <img
+                class="product-image"
+                src="${escaparHTML(imagem)}"
+                alt="${escaparHTML(produto.produto)}"
+                onerror="this.onerror=null;this.parentElement.innerHTML='<div class=&quot;placeholder-image&quot;>📦</div>';"
+              >
+            `
+            : `
+              <div class="placeholder-image">
+                📦
+              </div>
+            `
+        }
+      </div>
 
-            <div class="product-image-container">
+      <div class="product-info">
+        <h3 class="product-name">
+          ${escaparHTML(produto.produto)}
+        </h3>
 
-                ${
-                  imagem
-                    ? `
-                            <img
-                                class="product-image"
-                                src="${escaparHTML(imagem)}"
-                                alt="${escaparHTML(produto.produto)}"
-                                onerror="this.onerror=null;this.parentElement.innerHTML='<div class=&quot;placeholder-image&quot;>📦</div>';"
-                            >
-                        `
-                    : `
-                            <div class="placeholder-image">
-                                📦
-                            </div>
-                        `
-                }
+        <div class="product-price">
+          ${formatarMoeda(produto.preco)}
+        </div>
 
-            </div>
+        <div class="product-stock ${semEstoque ? "out-of-stock" : ""}">
+          ${
+            semEstoque
+              ? "Produto indisponível"
+              : "Estoque: " + estoque + " unidades"
+          }
+        </div>
 
+        <div class="product-actions">
+          <div class="quantity-control">
+            <button
+              type="button"
+              class="quantity-minus"
+              data-id="${produto.id_produto}"
+              ${semEstoque ? "disabled" : ""}
+            >
+              −
+            </button>
 
-            <div class="product-info">
+            <input
+              type="number"
+              class="product-quantity"
+              id="quantidade-${produto.id_produto}"
+              value="1"
+              min="1"
+              max="${estoque}"
+              ${semEstoque ? "disabled" : ""}
+            >
 
-                <h3 class="product-name">
+            <button
+              type="button"
+              class="quantity-plus"
+              data-id="${produto.id_produto}"
+              ${semEstoque ? "disabled" : ""}
+            >
+              +
+            </button>
+          </div>
 
-                    ${escaparHTML(produto.produto)}
-
-                </h3>
-
-
-                <div class="product-price">
-
-                    ${formatarMoeda(produto.preco)}
-
-                </div>
-
-
-                <div class="product-stock
-                    ${semEstoque ? "out-of-stock" : ""}">
-
-                    ${
-                      semEstoque
-                        ? "Produto indisponível"
-                        : "Estoque: " + estoque + " unidades"
-                    }
-
-                </div>
-
-
-                <div class="product-actions">
-
-                    <div class="quantity-control">
-
-                        <button
-                            type="button"
-                            class="quantity-minus"
-                            data-id="${produto.id_produto}"
-                            ${semEstoque ? "disabled" : ""}
-                        >
-                            −
-                        </button>
-
-
-                        <input
-                            type="number"
-                            class="product-quantity"
-                            id="quantidade-${produto.id_produto}"
-                            value="1"
-                            min="1"
-                            max="${estoque}"
-                            ${semEstoque ? "disabled" : ""}
-                        >
-
-
-                        <button
-                            type="button"
-                            class="quantity-plus"
-                            data-id="${produto.id_produto}"
-                            ${semEstoque ? "disabled" : ""}
-                        >
-                            +
-                        </button>
-
-                    </div>
-
-
-                    <button
-                        type="button"
-                        class="add-cart-button"
-                        data-id="${produto.id_produto}"
-                        ${semEstoque ? "disabled" : ""}
-                    >
-
-                        ${semEstoque ? "Sem estoque" : "Adicionar"}
-
-                    </button>
-
-                </div>
-
-            </div>
-
-        `;
+          <button
+            type="button"
+            class="add-cart-button"
+            data-id="${produto.id_produto}"
+            ${semEstoque ? "disabled" : ""}
+          >
+            ${semEstoque ? "Sem estoque" : "Adicionar"}
+          </button>
+        </div>
+      </div>
+    `;
 
     productsContainer.appendChild(card);
   });
@@ -701,7 +650,6 @@ function adicionarAoCarrinho(produto, quantidade) {
 
   if (!Number.isInteger(quantidade) || quantidade <= 0) {
     alert("Informe uma quantidade válida.");
-
     return;
   }
 
@@ -709,7 +657,6 @@ function adicionarAoCarrinho(produto, quantidade) {
 
   if (quantidade > Number(produto.quantidade)) {
     alert("Quantidade maior que o estoque disponível.");
-
     return;
   }
 
@@ -737,21 +684,15 @@ function adicionarAoCarrinho(produto, quantidade) {
   } else {
     carrinho.push({
       id_produto: produto.id_produto,
-
       produto: produto.produto,
-
       imagem: produto.imagem,
-
       preco: Number(produto.preco),
-
       quantidade: quantidade,
-
       estoque: Number(produto.quantidade),
     });
   }
 
   salvarCarrinho();
-
   renderizarCarrinho();
 }
 
@@ -778,7 +719,6 @@ function recuperarCarrinho() {
     }
   } catch (erro) {
     console.error("Erro ao recuperar carrinho:", erro);
-
     carrinho = [];
   }
 }
@@ -794,25 +734,17 @@ function renderizarCarrinho() {
 
   if (carrinho.length === 0) {
     cartContainer.innerHTML = `
-
-            <div class="empty-cart">
-
-                <div class="empty-cart-icon">🛒</div>
-
-                <p>Seu carrinho está vazio.</p>
-
-                <span>
-                    Adicione produtos para começar.
-                </span>
-
-            </div>
-
-        `;
+      <div class="empty-cart">
+        <div class="empty-cart-icon">🛒</div>
+        <p>Seu carrinho está vazio.</p>
+        <span>
+          Adicione produtos para começar.
+        </span>
+      </div>
+    `;
 
     cartItemsCount.textContent = "0 itens";
-
     cartSubtotal.textContent = formatarMoeda(0);
-
     cartTotal.textContent = formatarMoeda(0);
 
     checkoutButton.disabled = true;
@@ -825,14 +757,12 @@ function renderizarCarrinho() {
   /* RENDERIZAR ITENS */
 
   let totalQuantidade = 0;
-
   let totalCompra = 0;
 
   carrinho.forEach(function (item) {
     const subtotal = Number(item.preco) * Number(item.quantidade);
 
     totalQuantidade += Number(item.quantidade);
-
     totalCompra += subtotal;
 
     const itemCarrinho = document.createElement("div");
@@ -840,84 +770,65 @@ function renderizarCarrinho() {
     itemCarrinho.className = "cart-item";
 
     itemCarrinho.innerHTML = `
+      <div class="cart-item-image">
+        ${
+          item.imagem
+            ? `
+              <img
+                src="${escaparHTML(item.imagem)}"
+                alt="${escaparHTML(item.produto)}"
+                onerror="this.onerror=null;this.parentElement.innerHTML='📦';"
+              >
+            `
+            : "📦"
+        }
+      </div>
 
-            <div class="cart-item-image">
+      <div class="cart-item-info">
+        <h4>
+          ${escaparHTML(item.produto)}
+        </h4>
 
-                ${
-                  item.imagem
-                    ? `
-                            <img
-                                src="${escaparHTML(item.imagem)}"
-                                alt="${escaparHTML(item.produto)}"
-                                onerror="this.onerror=null;this.parentElement.innerHTML='📦';"
-                            >
-                        `
-                    : "📦"
-                }
+        <p class="cart-item-price">
+          ${formatarMoeda(item.preco)}
+        </p>
 
-            </div>
+        <div class="cart-item-controls">
+          <button
+            type="button"
+            class="cart-minus"
+            data-id="${item.id_produto}"
+          >
+            −
+          </button>
 
+          <span>
+            ${item.quantidade}
+          </span>
 
-            <div class="cart-item-info">
+          <button
+            type="button"
+            class="cart-plus"
+            data-id="${item.id_produto}"
+          >
+            +
+          </button>
 
-                <h4>
-                    ${escaparHTML(item.produto)}
-                </h4>
+          <button
+            type="button"
+            class="cart-remove"
+            data-id="${item.id_produto}"
+            title="Remover produto"
+          >
+            🗑️
+          </button>
+        </div>
 
-
-                <p class="cart-item-price">
-
-                    ${formatarMoeda(item.preco)}
-
-                </p>
-
-
-                <div class="cart-item-controls">
-
-                    <button
-                        type="button"
-                        class="cart-minus"
-                        data-id="${item.id_produto}"
-                    >
-                        −
-                    </button>
-
-
-                    <span>
-                        ${item.quantidade}
-                    </span>
-
-
-                    <button
-                        type="button"
-                        class="cart-plus"
-                        data-id="${item.id_produto}"
-                    >
-                        +
-                    </button>
-
-
-                    <button
-                        type="button"
-                        class="cart-remove"
-                        data-id="${item.id_produto}"
-                        title="Remover produto"
-                    >
-                        🗑️
-                    </button>
-
-                </div>
-
-
-                <div class="cart-item-subtotal">
-
-                    ${formatarMoeda(subtotal)}
-
-                </div>
-
-            </div>
-
-        `;
+        <div class="cart-item-subtotal">
+          ${formatarMoeda(subtotal)}
+        </div>
+      </div>
+    `;
 
     cartContainer.appendChild(itemCarrinho);
   });
@@ -928,7 +839,6 @@ function renderizarCarrinho() {
     totalQuantidade + (totalQuantidade === 1 ? " item" : " itens");
 
   cartSubtotal.textContent = formatarMoeda(totalCompra);
-
   cartTotal.textContent = formatarMoeda(totalCompra);
 
   checkoutButton.disabled = false;
@@ -974,7 +884,6 @@ cartContainer.addEventListener("click", function (event) {
   if (botao.classList.contains("cart-plus")) {
     if (item.quantidade >= Number(item.estoque)) {
       alert("Quantidade máxima disponível em estoque atingida.");
-
       return;
     }
 
@@ -1068,9 +977,7 @@ async function registrarVendas(usuarioLogado) {
   const registrosVenda = carrinho.map(function (item) {
     return {
       id_usuario: usuarioLogado.id,
-
       id_produto: item.id_produto,
-
       quantidade: item.quantidade,
     };
   });
@@ -1127,27 +1034,24 @@ async function atualizarEstoque(produtosBanco) {
 
       atualizacoesRealizadas.push({
         id_produto: item.id_produto,
-
         estoqueAnterior: estoqueAnterior,
-
         novoEstoque: novoEstoque,
       });
     }
 
     return {
       sucesso: true,
-
       atualizacoes: atualizacoesRealizadas,
     };
   } catch (erro) {
     console.error("Erro ao atualizar estoque:", erro);
 
     /*
-            TENTATIVA DE REVERSÃO
+      TENTATIVA DE REVERSÃO
 
-            Se alguma atualização falhou, tentamos restaurar
-            os estoques que já haviam sido alterados.
-        */
+      Se alguma atualização falhou, tentamos restaurar
+      os estoques que já haviam sido alterados.
+    */
 
     for (const atualizacao of atualizacoesRealizadas) {
       const { error } = await window.supabaseClient
@@ -1180,12 +1084,12 @@ async function tentarRemoverVendas(registrosVenda) {
   }
 
   /*
-        Esta função tenta excluir os registros que foram
-        inseridos caso ocorra falha posterior.
+    Esta função tenta excluir os registros que foram
+    inseridos caso ocorra falha posterior.
 
-        Ela depende de a política do Supabase permitir
-        DELETE na tabela vendas.
-    */
+    Ela depende de a política do Supabase permitir
+    DELETE na tabela vendas.
+  */
 
   const idsVendas = registrosVenda
     .map(function (venda) {
@@ -1278,48 +1182,38 @@ async function finalizarCompra() {
 
   try {
     /* =============================================
-           1. VERIFICAR ESTOQUE ATUAL
-        ============================================= */
+       1. VERIFICAR ESTOQUE ATUAL
+    ============================================= */
 
-    const validacao = await validarEstoqueAtual();
+    // CORREÇÃO:
+    // validarEstoqueAtual() retorna diretamente um array
+    // com os produtos consultados no banco.
+    // Não devemos acessar validacao.valido,
+    // validacao.mensagens ou validacao.produtosBanco.
 
-    if (!validacao.valido) {
-      mostrarModalErro(
-        "Estoque insuficiente",
-        "Não foi possível finalizar a compra.\n\n" +
-          validacao.mensagens.join("\n\n"),
-      );
-
-      /* ATUALIZAR VITRINE */
-
-      await carregarProdutos();
-
-      return;
-    }
-
-    const produtosBanco = validacao.produtosBanco;
+    const produtosBanco = await validarEstoqueAtual();
 
     /* =============================================
-           2. REGISTRAR VENDAS
-        ============================================= */
+       2. REGISTRAR VENDAS
+    ============================================= */
 
     registrosVenda = await registrarVendas(usuarioLogado);
 
     /* =============================================
-           3. ATUALIZAR ESTOQUE
-        ============================================= */
+       3. ATUALIZAR ESTOQUE
+    ============================================= */
 
     await atualizarEstoque(produtosBanco);
 
     /* =============================================
-           4. MOSTRAR SUCESSO
-        ============================================= */
+       4. MOSTRAR SUCESSO
+    ============================================= */
 
     mostrarModalSucesso(totalCompra);
 
     /* =============================================
-           5. LIMPAR CARRINHO
-        ============================================= */
+       5. LIMPAR CARRINHO
+    ============================================= */
 
     carrinho = [];
 
@@ -1328,24 +1222,24 @@ async function finalizarCompra() {
     renderizarCarrinho();
 
     /* =============================================
-           6. ATUALIZAR PRODUTOS
-        ============================================= */
+       6. ATUALIZAR PRODUTOS
+    ============================================= */
 
     await carregarProdutos();
   } catch (erro) {
     console.error("Erro ao finalizar compra:", erro);
 
     /* =============================================
-           TENTAR REVERTER VENDAS
-        ============================================= */
+       TENTAR REVERTER VENDAS
+    ============================================= */
 
     if (registrosVenda && registrosVenda.length > 0) {
       await tentarRemoverVendas(registrosVenda);
     }
 
     /* =============================================
-           MOSTRAR ERRO
-        ============================================= */
+       MOSTRAR ERRO
+    ============================================= */
 
     mostrarModalErro(
       "Erro ao finalizar compra",
@@ -1354,10 +1248,10 @@ async function finalizarCompra() {
     );
 
     /*
-            O carrinho permanece salvo.
+      O carrinho permanece salvo.
 
-            O usuário poderá tentar finalizar novamente.
-        */
+      O usuário poderá tentar finalizar novamente.
+    */
   } finally {
     /* FINALIZAR PROCESSAMENTO */
 
