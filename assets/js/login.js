@@ -100,18 +100,18 @@ loginForm.addEventListener("submit", async function (event) {
             ========================= */
 
       if (perfil === "admin") {
-        alert(
-          "Login realizado com sucesso!\n\n" +
-            "Bem-vindo ao painel administrativo, " +
-            data.nome +
-            "!",
-        );
+        // alert(
+        //   "Login realizado com sucesso!\n\n" +
+        //     "Bem-vindo ao painel administrativo, " +
+        //     data.nome +
+        //     "!",
+        // );
 
         window.location.href = "admin.html";
       } else {
-        alert(
-          "Login realizado com sucesso!\n\n" + "Bem-vindo, " + data.nome + "!",
-        );
+        // alert(
+        //   "Login realizado com sucesso!\n\n" + "Bem-vindo, " + data.nome + "!",
+        // );
 
         window.location.href = "index.html";
       }

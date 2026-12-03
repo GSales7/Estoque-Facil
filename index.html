@@ -4,33 +4,64 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Estoque Fácil - Loja</title>
+
     <link rel="stylesheet" href="./assets/css/dashboard.css" />
-    <link rel="shortcut icon" href="./assets/imgs/icon_estoque.png" type="image/x-icon" />
+    <link
+      rel="shortcut icon"
+      href="./assets/imgs/icon_estoque.png"
+      type="image/x-icon"
+    />
   </head>
+
   <body>
     <header class="store-header">
       <div class="store-logo">
         <span class="logo-icon">📦</span>
+
         <div>
           <h1>Estoque Fácil</h1>
           <p>Encontre os produtos que você procura</p>
         </div>
       </div>
+
       <div class="header-actions">
         <div id="userInfo" class="user-info"></div>
-        <button type="button" id="loginButton" class="login-header-button">👤 Login / Cadastrar</button>
-        <button type="button" id="adminButton" class="admin-button hidden">⚙️ Painel administrativo</button>
-        <button type="button" id="logoutButton" class="logout-button hidden">Sair</button>
+
+        <button type="button" id="loginButton" class="login-header-button">
+          👤 Login / Cadastrar
+        </button>
+
+        <!-- BOTÃO MINHAS COMPRAS -->
+        <button
+          type="button"
+          id="myPurchasesButton"
+          class="admin-button hidden"
+        >
+          🛍️ Minhas Compras
+        </button>
+
+        <button type="button" id="adminButton" class="admin-button hidden">
+          ⚙️ Painel administrativo
+        </button>
+
+        <button type="button" id="logoutButton" class="logout-button hidden">
+          Sair
+        </button>
       </div>
     </header>
+
     <main class="store-main">
       <section class="store-intro">
         <div>
           <h2>Produtos disponíveis</h2>
           <p>Confira nossos produtos e adicione ao seu carrinho.</p>
         </div>
-        <div class="products-count"><span id="productsCount">Carregando produtos...</span></div>
+
+        <div class="products-count">
+          <span id="productsCount">Carregando produtos...</span>
+        </div>
       </section>
+
       <div class="store-layout">
         <section class="products-section">
           <div id="productsContainer" class="products-grid">
@@ -40,11 +71,13 @@
             </div>
           </div>
         </section>
+
         <aside class="cart-section">
           <div class="cart-header">
             <h2>🛒 Meu carrinho</h2>
             <span id="cartItemsCount">0 itens</span>
           </div>
+
           <div id="cartContainer" class="cart-items">
             <div class="empty-cart">
               <div class="empty-cart-icon">🛒</div>
@@ -52,30 +85,73 @@
               <span>Adicione produtos para começar.</span>
             </div>
           </div>
+
           <div class="cart-summary">
-            <div class="summary-line"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
-            <div class="summary-line total-line"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
-            <button type="button" id="checkoutButton" class="checkout-button" disabled>Finalizar compra</button>
-            <p class="checkout-info">🔒 Será necessário realizar login para finalizar sua compra.</p>
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <strong id="cartSubtotal">R$ 0,00</strong>
+            </div>
+
+            <div class="summary-line total-line">
+              <span>Total</span>
+              <strong id="cartTotal">R$ 0,00</strong>
+            </div>
+
+            <button
+              type="button"
+              id="checkoutButton"
+              class="checkout-button"
+              disabled
+            >
+              Finalizar compra
+            </button>
+
+            <p class="checkout-info">
+              🔒 Será necessário realizar login para finalizar sua compra.
+            </p>
           </div>
         </aside>
       </div>
     </main>
-    <footer class="store-footer"><p>© 2026 Estoque Fácil | Controle de estoque simples e eficiente</p></footer>
+
+    <footer class="store-footer">
+      <p>© 2026 Estoque Fácil | Controle de estoque simples e eficiente</p>
+    </footer>
 
     <!-- MODAL PERSONALIZADA -->
     <div id="purchaseModal" class="modal-overlay hidden" aria-hidden="true">
-      <div class="purchase-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <button type="button" id="modalCloseButton" class="modal-close" aria-label="Fechar janela">×</button>
+      <div
+        class="purchase-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button
+          type="button"
+          id="modalCloseButton"
+          class="modal-close"
+          aria-label="Fechar janela"
+        >
+          ×
+        </button>
+
         <div id="modalIcon" class="modal-icon">🛒</div>
+
         <h2 id="modalTitle">Confirmar compra</h2>
+
         <div id="modalContent" class="modal-content"></div>
+
         <div id="modalActions" class="modal-actions"></div>
       </div>
     </div>
 
+    <!-- BIBLIOTECA SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- CONEXÃO COM O BANCO -->
     <script src="./assets/js/conectar.js"></script>
+
+    <!-- SCRIPT DO DASHBOARD -->
     <script src="./assets/js/dashboard.js"></script>
   </body>
 </html>

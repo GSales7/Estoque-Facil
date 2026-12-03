@@ -40,6 +40,7 @@ const loginButton = document.getElementById("loginButton");
 const adminButton = document.getElementById("adminButton");
 const logoutButton = document.getElementById("logoutButton");
 const userInfo = document.getElementById("userInfo");
+const myPurchasesButton = document.getElementById("myPurchasesButton");
 
 /* =========================================================
    VARIÁVEIS
@@ -323,23 +324,26 @@ function obterUsuarioLogado() {
 function configurarCabecalho() {
   const usuarioLogado = obterUsuarioLogado();
 
+  // USUÁRIO NÃO ESTÁ LOGADO
   if (!usuarioLogado) {
     userInfo.textContent = "";
 
     loginButton.classList.remove("hidden");
+    myPurchasesButton.classList.add("hidden");
     adminButton.classList.add("hidden");
     logoutButton.classList.add("hidden");
 
     return;
   }
 
+  // USUÁRIO ESTÁ LOGADO
   loginButton.classList.add("hidden");
+  myPurchasesButton.classList.remove("hidden");
   logoutButton.classList.remove("hidden");
 
   userInfo.textContent = "Olá, " + usuarioLogado.nome;
 
-  /* VERIFICAR PERFIL DO USUÁRIO */
-
+  // VERIFICAR PERFIL DO USUÁRIO
   const perfil = String(usuarioLogado.perfil || "")
     .trim()
     .toLowerCase();
@@ -361,6 +365,21 @@ function configurarCabecalho() {
 
 loginButton.addEventListener("click", function () {
   window.location.href = "login.html";
+});
+
+/* =========================================================
+   BOTÃO MINHAS COMPRAS
+========================================================= */
+
+myPurchasesButton.addEventListener("click", function () {
+  const usuarioLogado = obterUsuarioLogado();
+
+  if (!usuarioLogado) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  window.location.href = "minhasCompras.html";
 });
 
 /* =========================================================
